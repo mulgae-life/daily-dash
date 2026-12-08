@@ -1,0 +1,4449 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta id="theme-color-meta" name="theme-color" content="#F5F6F4" />
+  <title>데일리 데스크 — AI·테크 레이더</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231D46B8'/%3E%3Ccircle cx='32' cy='32' r='18' fill='none' stroke='%23FFFFFF' stroke-opacity='0.35' stroke-width='2.5'/%3E%3Cpath d='M32 14v18l12 7' fill='none' stroke='%23FFFFFF' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='46' cy='18' r='5' fill='%2334D3B4'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" />
+  <script>
+    (() => {
+      try {
+        const raw = localStorage.getItem('daily-desk-v1:theme');
+        const saved = raw ? JSON.parse(raw) : null;
+        const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const theme = (saved === 'dark' || saved === 'light') ? saved : (prefersDark ? 'dark' : 'light');
+        if (theme === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+          const meta = document.getElementById('theme-color-meta');
+          if (meta) meta.setAttribute('content', '#0D1117');
+        }
+      } catch {}
+    })();
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --canvas: #F5F6F4;
+      --well: #EEF0EC;
+      --surface: #FFFFFF;
+      --surface-hover: #F7F8F6;
+      --line: #DDE1DA;
+      --line-strong: #C4CBC0;
+      --ink: #13171D;
+      --ink-muted: #525C68;
+      --signal: #1D46B8;
+      --signal-hover: #173A9B;
+      --signal-soft: #E9EFFC;
+      --signal-border: #BCCDF6;
+      --jade: #0D7563;
+      --jade-soft: #E5F4F0;
+      --jade-border: #A8DFD2;
+      --ochre: #9A5B06;
+      --ochre-soft: #FEF4E2;
+      --ochre-border: #F2D196;
+      --toast-bg: #13171D;
+      --toast-ink: #F5F6F4;
+      --toast-accent: #8AB4FF;
+      --radius-sm: 6px;
+      --radius-md: 8px;
+      --radius-lg: 10px;
+      --masthead-h: 64px;
+      --font-sans: 'Pretendard Variable', 'Pretendard', 'Noto Sans CJK KR', 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+    }
+
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --canvas: #0D1117;
+      --well: #10151C;
+      --surface: #141A22;
+      --surface-hover: #1A222D;
+      --line: #222B37;
+      --line-strong: #344254;
+      --ink: #E6EDF3;
+      --ink-muted: #8E9BA8;
+      --signal: #6EA8FE;
+      --signal-hover: #8BBCFF;
+      --signal-soft: rgba(110, 168, 254, 0.14);
+      --signal-border: rgba(110, 168, 254, 0.36);
+      --jade: #34D3B4;
+      --jade-soft: rgba(52, 211, 180, 0.14);
+      --jade-border: rgba(52, 211, 180, 0.36);
+      --ochre: #EAB34B;
+      --ochre-soft: rgba(234, 179, 75, 0.15);
+      --ochre-border: rgba(234, 179, 75, 0.36);
+      --toast-bg: #1C2430;
+      --toast-ink: #E6EDF3;
+      --toast-accent: #6EA8FE;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    html {
+      font-size: 16px;
+      -webkit-text-size-adjust: 100%;
+      scroll-padding-top: calc(var(--masthead-h) + 72px);
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--canvas);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.55;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    button, input, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    button, a, input, textarea, [tabindex] {
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible,
+    [tabindex]:focus-visible {
+      outline: 2px solid var(--signal);
+      outline-offset: 2px;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Skip Link */
+    .skip-link {
+      position: fixed;
+      top: 8px;
+      left: 8px;
+      z-index: 100;
+      padding: 10px 14px;
+      background-color: var(--signal);
+      color: #FFFFFF;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      transform: translateY(-140%);
+      transition: transform 0.15s ease;
+    }
+
+    [data-theme="dark"] .skip-link {
+      color: #0D1117;
+    }
+
+    .skip-link:focus-visible {
+      transform: translateY(0);
+    }
+
+    /* Horological Briefing Masthead */
+    .masthead {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: var(--canvas);
+      border-bottom: 1px solid var(--line);
+      padding-top: env(safe-area-inset-top);
+    }
+
+    .masthead-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 10px max(24px, env(safe-area-inset-right)) 10px max(24px, env(safe-area-inset-left));
+      min-height: 62px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto auto;
+      align-items: center;
+      gap: 10px 18px;
+    }
+
+    .masthead-time-block {
+      display: flex;
+      align-items: baseline;
+      gap: 6px 14px;
+      min-width: 0;
+      flex-wrap: wrap;
+    }
+
+    .masthead-clock-line {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .live-clock {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 26px;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .masthead-date-greeting {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 10px;
+      min-width: 0;
+      flex-wrap: wrap;
+    }
+
+    .live-date {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    .live-greeting {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+      color: var(--ink);
+      text-wrap: balance;
+    }
+
+    .sync-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      background-color: var(--well);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 2px 9px;
+      max-width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .sync-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--ink-muted);
+      flex-shrink: 0;
+    }
+
+    .sync-badge.is-live {
+      background-color: var(--jade-soft);
+      border-color: var(--jade-border);
+      color: var(--jade);
+    }
+
+    .sync-badge.is-live .sync-dot {
+      background-color: var(--jade);
+    }
+
+    .sync-badge.is-warn {
+      background-color: var(--ochre-soft);
+      border-color: var(--ochre-border);
+      color: var(--ochre);
+    }
+
+    .sync-badge.is-warn .sync-dot {
+      background-color: var(--ochre);
+    }
+
+    .telemetry-strip {
+      display: grid;
+      grid-template-columns: auto auto;
+      align-items: center;
+      gap: 0;
+    }
+
+    .telemetry-cell {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      padding: 0 14px;
+      min-width: 0;
+    }
+
+    .telemetry-cell:first-child {
+      padding-left: 0;
+      border-right: 1px solid var(--line);
+    }
+
+    .telemetry-cell:last-child {
+      padding-right: 0;
+    }
+
+    .telemetry-main {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .telemetry-sub {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .delta-down {
+      color: var(--jade);
+      font-weight: 600;
+    }
+
+    .delta-up {
+      color: var(--ochre);
+      font-weight: 600;
+    }
+
+    .masthead-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-width: 38px;
+      height: 38px;
+      padding: 0 10px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--line);
+      background-color: var(--surface);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    }
+
+    .icon-btn:hover:not(:disabled) {
+      border-color: var(--line-strong);
+      background-color: var(--surface-hover);
+    }
+
+    .icon-btn:active:not(:disabled) {
+      background-color: var(--well);
+    }
+
+    .icon-btn:disabled {
+      opacity: 0.55;
+      cursor: wait;
+    }
+
+    .icon-svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      display: block;
+    }
+
+    .icon-btn.is-spinning .icon-svg {
+      animation: spin 0.9s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* 2px Workday Rhythm Progress Filament (09:00–18:00 KST) */
+    .workday-filament {
+      position: relative;
+      height: 2px;
+      width: 100%;
+      background-color: var(--line);
+      overflow: hidden;
+    }
+
+    .workday-filament-fill {
+      height: 100%;
+      width: 100%;
+      background-color: var(--signal);
+      transform-origin: left center;
+      transform: scaleX(0);
+      transition: transform 0.6s ease, background-color 0.3s ease;
+    }
+
+    .workday-filament-fill.is-complete {
+      background-color: var(--jade);
+    }
+
+    /* Mobile 2-Pane Switcher (hidden on desktop) */
+    .mobile-switcher {
+      display: none;
+    }
+
+    /* Main Asymmetric Drafting Workbench */
+    .workbench {
+      width: 100%;
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 18px max(24px, env(safe-area-inset-right)) 36px max(24px, env(safe-area-inset-left));
+      display: grid;
+      grid-template-columns: 364px minmax(0, 1fr);
+      gap: 24px;
+      align-items: start;
+      flex: 1 0 auto;
+    }
+
+    /* Left Sticky Desk Rail (--well tactile plane) */
+    .desk-rail {
+      background-color: var(--well);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      position: sticky;
+      top: calc(var(--masthead-h) + 14px);
+      max-height: calc(100dvh - var(--masthead-h) - 28px);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      scrollbar-width: thin;
+      scrollbar-color: var(--line-strong) transparent;
+      min-width: 0;
+    }
+
+    .desk-section {
+      padding: 16px 18px;
+      border-top: 1px solid var(--line);
+    }
+
+    .desk-section:first-child {
+      border-top: none;
+    }
+
+    .desk-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .desk-head-left {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .desk-title {
+      margin: 0;
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      text-wrap: balance;
+    }
+
+    .desk-badge {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    .desk-badge.is-done {
+      color: var(--jade);
+    }
+
+    /* Focus Progress Hairline */
+    .focus-track {
+      height: 3px;
+      background-color: var(--line);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+
+    .focus-fill {
+      height: 100%;
+      width: 100%;
+      background-color: var(--signal);
+      transform-origin: left center;
+      transform: scaleX(0);
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .focus-fill.is-complete {
+      background-color: var(--jade);
+    }
+
+    /* Flat Recessed Focus Rows (No card-in-card nesting) */
+    .focus-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .focus-row {
+      display: grid;
+      grid-template-columns: 18px 36px minmax(0, 1fr);
+      align-items: center;
+      gap: 4px;
+      padding: 2px 4px;
+      border-radius: var(--radius-sm);
+      border-top: 1px solid var(--line);
+      transition: background-color 0.14s ease;
+    }
+
+    .focus-row:first-child {
+      border-top: none;
+    }
+
+    .focus-row:hover {
+      background-color: var(--surface-hover);
+    }
+
+    .focus-row:focus-within {
+      background-color: var(--surface);
+    }
+
+    .focus-rank {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      text-align: center;
+    }
+
+    .focus-row.is-done .focus-rank {
+      color: var(--jade);
+    }
+
+    /* Custom High-Ergonomics Checkbox */
+    .custom-check {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 36px;
+      height: 36px;
+      margin: 0;
+      flex-shrink: 0;
+      display: inline-grid;
+      place-items: center;
+      background: transparent;
+      border: none;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+    }
+
+    .custom-check::before {
+      content: '';
+      width: 17px;
+      height: 17px;
+      border-radius: 5px;
+      border: 1.5px solid var(--line-strong);
+      background-color: var(--surface);
+      transition: background-color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .custom-check:hover::before {
+      border-color: var(--signal);
+    }
+
+    .custom-check:checked::before {
+      border-color: var(--jade);
+      background-color: var(--jade);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.2 6.2 4.8 8.8 9.8 3.4' fill='none' stroke='%23FFFFFF' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: 11px 11px;
+    }
+
+    [data-theme="dark"] .custom-check:checked::before {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.2 6.2 4.8 8.8 9.8 3.4' fill='none' stroke='%230D1117' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    }
+
+    .focus-input {
+      width: 100%;
+      min-width: 0;
+      border: none;
+      background: transparent;
+      color: var(--ink);
+      font-size: 13.5px;
+      padding: 8px 4px;
+      border-radius: 4px;
+    }
+
+    .focus-input::placeholder {
+      color: var(--ink-muted);
+      opacity: 0.9;
+    }
+
+    .focus-input:focus-visible {
+      outline: 2px solid var(--signal);
+      outline-offset: -1px;
+    }
+
+    .focus-row.is-done .focus-input {
+      text-decoration: line-through;
+      color: var(--ink-muted);
+    }
+
+    /* Checklist */
+    .todo-form {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .text-input {
+      flex: 1 1 auto;
+      min-width: 0;
+      height: 36px;
+      padding: 0 10px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      background-color: var(--surface);
+      color: var(--ink);
+      font-size: 13.5px;
+      transition: border-color 0.14s ease;
+    }
+
+    .text-input:hover {
+      border-color: var(--line-strong);
+    }
+
+    .text-input::placeholder {
+      color: var(--ink-muted);
+    }
+
+    .btn-primary {
+      appearance: none;
+      height: 36px;
+      padding: 0 12px;
+      background-color: var(--signal);
+      color: #FFFFFF;
+      border: 1px solid var(--signal);
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.14s ease, border-color 0.14s ease, transform 0.1s ease;
+    }
+
+    [data-theme="dark"] .btn-primary {
+      color: #0D1117;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--signal-hover);
+      border-color: var(--signal-hover);
+    }
+
+    .btn-primary:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    .btn-ghost {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      height: 30px;
+      padding: 0 9px;
+      background-color: transparent;
+      color: var(--ink-muted);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    }
+
+    .btn-ghost:hover:not(:disabled) {
+      color: var(--ink);
+      border-color: var(--line-strong);
+      background-color: var(--surface);
+    }
+
+    .btn-ghost:active:not(:disabled) {
+      background-color: var(--well);
+    }
+
+    .btn-ghost:disabled {
+      opacity: 0.45;
+      cursor: default;
+    }
+
+    .btn-ghost.is-active {
+      background-color: var(--signal-soft);
+      border-color: var(--signal-border);
+      color: var(--signal);
+      font-weight: 600;
+    }
+
+    .todo-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .todo-row {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .todo-row:first-child {
+      border-top: none;
+    }
+
+    .todo-label {
+      flex: 1 1 auto;
+      min-width: 0;
+      font-size: 13.5px;
+      line-height: 1.4;
+      padding: 7px 2px;
+      overflow-wrap: anywhere;
+      cursor: pointer;
+    }
+
+    .todo-row.is-done .todo-label {
+      text-decoration: line-through;
+      color: var(--ink-muted);
+    }
+
+    .todo-del {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 34px;
+      height: 34px;
+      padding: 0 7px;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--ink-muted);
+      font-size: 12px;
+      font-weight: 500;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: color 0.14s ease, background-color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .todo-del:hover {
+      color: var(--ochre);
+      background-color: var(--ochre-soft);
+      border-color: var(--ochre-border);
+    }
+
+    .empty-note {
+      margin: 4px 0 0;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+
+    /* FX Instrument */
+    .fx-instrument {
+      background-color: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 12px 12px 10px;
+    }
+
+    .fx-readout {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .fx-readout-date {
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .fx-readout-rate {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .fx-chart-box {
+      position: relative;
+      width: 100%;
+      border-radius: var(--radius-sm);
+      cursor: crosshair;
+      touch-action: pan-y;
+    }
+
+    .fx-chart-box.is-scrubbing {
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .fx-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      overflow: visible;
+    }
+
+    .fx-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+    }
+
+    .fx-cell {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      min-width: 0;
+    }
+
+    .fx-cell-label {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+
+    .fx-cell-value {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Quick Memo */
+    .memo-area {
+      width: 100%;
+      min-height: 96px;
+      max-height: 360px;
+      resize: vertical;
+      padding: 9px 11px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      background-color: var(--surface);
+      color: var(--ink);
+      font-size: 13.5px;
+      line-height: 1.55;
+      overflow-y: auto;
+      transition: border-color 0.14s ease;
+    }
+
+    .memo-area:hover {
+      border-color: var(--line-strong);
+    }
+
+    .memo-area::placeholder {
+      color: var(--ink-muted);
+    }
+
+    .memo-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 6px;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .memo-status.is-error {
+      color: var(--ochre);
+      font-weight: 600;
+    }
+
+    /* Right Elevated Radar Sheet (--surface tactile plane) */
+    .radar-sheet {
+      background-color: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      overflow: clip;
+      min-width: 0;
+    }
+
+    .radar-toolbar {
+      position: sticky;
+      top: var(--masthead-h);
+      z-index: 25;
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--line);
+      border-radius: 0;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 12px;
+    }
+
+    .tab-group {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      appearance: none;
+      height: 34px;
+      padding: 0 11px;
+      background-color: transparent;
+      color: var(--ink-muted);
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--ink);
+      background-color: var(--well);
+    }
+
+    .tab-btn.is-active {
+      background-color: var(--signal-soft);
+      color: var(--signal);
+      border-color: var(--signal-border);
+      font-weight: 600;
+    }
+
+    .radar-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1 1 280px;
+      justify-content: flex-end;
+      min-width: 0;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1 1 160px;
+      max-width: 240px;
+      min-width: 0;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 34px;
+      padding: 0 10px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      background-color: var(--well);
+      color: var(--ink);
+      font-size: 13px;
+      transition: background-color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .search-input:focus {
+      background-color: var(--surface);
+      border-color: var(--signal);
+    }
+
+    .search-input::placeholder {
+      color: var(--ink-muted);
+    }
+
+    .toolbar-action-btn {
+      height: 34px;
+      padding: 0 10px;
+      font-size: 12.5px;
+    }
+
+    .active-filter-bar {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 10px 20px;
+      background-color: var(--well);
+      border-bottom: 1px solid var(--line);
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    .active-tag-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background-color: var(--signal-soft);
+      border: 1px solid var(--signal-border);
+      color: var(--signal);
+      font-weight: 600;
+      font-size: 12px;
+    }
+
+    /* Radar Feed Body */
+    .radar-body {
+      padding: 6px 20px 22px;
+    }
+
+    .feed-section {
+      padding-top: 14px;
+    }
+
+    .feed-section + .feed-section {
+      margin-top: 14px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+    }
+
+    .feed-section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .feed-section-title {
+      margin: 0;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+      text-wrap: balance;
+    }
+
+    .feed-section-count {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      margin-left: 6px;
+    }
+
+    .feed-section-hint {
+      font-size: 12px;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    .feed-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .feed-row {
+      display: grid;
+      grid-template-columns: 54px minmax(0, 1fr);
+      gap: 14px;
+      padding: 14px 4px;
+      border-top: 1px solid var(--line);
+      align-items: start;
+    }
+
+    .feed-row:first-child {
+      border-top: none;
+    }
+
+    /* Left-Aligned Signal Score Column */
+    .signal-score {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 54px;
+      height: 28px;
+      padding: 0 6px;
+      border-radius: var(--radius-sm);
+      background-color: var(--well);
+      border: 1px solid var(--line);
+      color: var(--ink-muted);
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 600;
+      line-height: 1;
+      margin-top: 1px;
+    }
+
+    .signal-score.is-hot {
+      background-color: var(--signal-soft);
+      border-color: var(--signal-border);
+      color: var(--signal);
+    }
+
+    .feed-main {
+      min-width: 0;
+    }
+
+    .feed-row-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .feed-title-link,
+    .feed-title-text {
+      font-size: 15.5px;
+      font-weight: 600;
+      line-height: 1.42;
+      color: var(--ink);
+      text-decoration: none;
+      overflow-wrap: anywhere;
+      text-wrap: pretty;
+    }
+
+    .feed-title-link:hover {
+      color: var(--signal);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .feed-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .tag-badge {
+      display: inline-flex;
+      align-items: center;
+      height: 24px;
+      padding: 0 7px;
+      border-radius: 4px;
+      font-size: 11.5px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .tag-badge.is-ai {
+      background-color: var(--signal-soft);
+      color: var(--signal);
+    }
+
+    .tag-badge.is-tech {
+      background-color: var(--well);
+      color: var(--ink-muted);
+      border: 1px solid var(--line);
+    }
+
+    .row-action-btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 28px;
+      padding: 0 9px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--line);
+      background-color: transparent;
+      color: var(--ink-muted);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    }
+
+    .row-action-btn:hover {
+      border-color: var(--line-strong);
+      color: var(--ink);
+      background-color: var(--well);
+    }
+
+    .row-action-btn.is-saved {
+      background-color: var(--jade-soft);
+      border-color: var(--jade-border);
+      color: var(--jade);
+      font-weight: 600;
+    }
+
+    .paper-summary {
+      margin: 6px 0 0;
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      line-height: 1.6;
+      max-width: 68ch;
+      text-wrap: pretty;
+    }
+
+    .paper-summary.is-clamped {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .summary-toggle {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      background: transparent;
+      border: none;
+      color: var(--signal);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 4px 2px 2px;
+      margin-top: 2px;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+
+    .summary-toggle:hover {
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .feed-meta {
+      margin-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 10px;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    .meta-sep {
+      color: var(--line-strong);
+      user-select: none;
+    }
+
+    .meta-link {
+      color: var(--ink-muted);
+      text-decoration: none;
+      transition: color 0.14s ease;
+    }
+
+    .meta-link:hover {
+      color: var(--signal);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .chip-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .keyword-chip,
+    .chip-more-btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+    }
+
+    .chip-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background-color: var(--well);
+      border: 1px solid var(--line);
+      color: var(--ink-muted);
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 1.4;
+      transition: border-color 0.14s ease, color 0.14s ease, background-color 0.14s ease;
+    }
+
+    .keyword-chip:hover .chip-pill,
+    .chip-more-btn:hover .chip-pill {
+      border-color: var(--signal-border);
+      color: var(--signal);
+    }
+
+    .keyword-chip.is-active .chip-pill {
+      background-color: var(--signal-soft);
+      border-color: var(--signal-border);
+      color: var(--signal);
+      font-weight: 600;
+    }
+
+    .chip-more-btn {
+      display: none;
+    }
+
+    .empty-state {
+      padding: 36px 16px;
+      text-align: center;
+      color: var(--ink-muted);
+      font-size: 13.5px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* Footer & Compact Shortcut Legend */
+    .desk-footer {
+      max-width: 1360px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 0 max(24px, env(safe-area-inset-right)) calc(20px + env(safe-area-inset-bottom)) max(24px, env(safe-area-inset-left));
+    }
+
+    .footer-bar {
+      border-top: 1px solid var(--line);
+      padding-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 16px;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .shortcut-panel {
+      margin-top: 12px;
+      padding: 12px 14px;
+      background-color: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    .shortcut-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .kbd {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 22px;
+      height: 22px;
+      padding: 0 6px;
+      border-radius: 4px;
+      border: 1px solid var(--line-strong);
+      background-color: var(--well);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+
+    /* Unified Non-Blocking Toast Bar */
+    .toast-region {
+      position: fixed;
+      right: calc(20px + env(safe-area-inset-right));
+      bottom: calc(20px + env(safe-area-inset-bottom));
+      z-index: 60;
+      pointer-events: none;
+      max-width: min(400px, calc(100vw - 32px));
+    }
+
+    .toast-card {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      background-color: var(--toast-bg);
+      color: var(--toast-ink);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+      font-size: 13px;
+      line-height: 1.4;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+
+    .toast-card.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .toast-undo-btn {
+      appearance: none;
+      background: transparent;
+      border: 1px solid var(--toast-accent);
+      color: var(--toast-accent);
+      border-radius: var(--radius-sm);
+      padding: 5px 10px;
+      min-height: 32px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .toast-undo-btn:hover {
+      background-color: rgba(138, 180, 255, 0.14);
+    }
+
+    /* Compact desktop tweak (1080–1240px) */
+    @media (min-width: 1080px) and (max-width: 1240px) {
+      .workbench {
+        grid-template-columns: 332px minmax(0, 1fr);
+        gap: 18px;
+      }
+      .telemetry-sub {
+        display: none;
+      }
+      .live-clock {
+        font-size: 23px;
+      }
+      .live-greeting {
+        font-size: 16px;
+      }
+    }
+
+    /* Mobile & Tablet Layout (<= 1079px) */
+    @media (max-width: 1079px) {
+      :root {
+        --masthead-h: 104px;
+      }
+
+      html {
+        scroll-padding-top: calc(var(--masthead-h) + 20px);
+      }
+
+      .masthead-inner {
+        padding: 0;
+        min-height: auto;
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-rows: auto auto;
+        align-items: center;
+        gap: 0;
+      }
+
+      .masthead-time-block {
+        grid-column: 1;
+        grid-row: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 2px;
+        padding: 8px 6px 7px max(14px, env(safe-area-inset-left));
+        min-width: 0;
+      }
+
+      .masthead-clock-line {
+        display: flex;
+        align-items: baseline;
+        gap: 8px;
+        flex-wrap: nowrap;
+      }
+
+      .live-clock {
+        font-size: 20px;
+      }
+
+      .live-date {
+        font-size: 12px;
+      }
+
+      .masthead-date-greeting {
+        display: flex;
+        gap: 6px;
+        align-items: center;
+        flex-wrap: nowrap;
+        max-width: 100%;
+      }
+
+      .live-greeting {
+        font-size: 13px;
+        font-weight: 600;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .sync-badge {
+        font-size: 11px;
+        padding: 1px 7px;
+        flex-shrink: 1;
+        min-width: 0;
+      }
+
+      .masthead-actions {
+        grid-column: 2;
+        grid-row: 1;
+        padding: 8px max(14px, env(safe-area-inset-right)) 7px 4px;
+      }
+
+      .masthead-actions .btn-label {
+        display: none;
+      }
+
+      .icon-btn {
+        min-width: 44px;
+        height: 44px;
+        padding: 0;
+      }
+
+      /* Strict 2-column CSS Grid for mobile telemetry — zero dangling divider */
+      .telemetry-strip {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        border-top: 1px solid var(--line);
+        background-color: var(--well);
+      }
+
+      .telemetry-cell {
+        padding: 7px 10px;
+      }
+
+      .telemetry-cell:first-child {
+        padding-left: max(14px, env(safe-area-inset-left));
+        border-right: 1px solid var(--line);
+      }
+
+      .telemetry-cell:last-child {
+        padding-right: max(14px, env(safe-area-inset-right));
+      }
+
+      .telemetry-main {
+        font-size: 12px;
+        gap: 4px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .telemetry-sub {
+        display: none;
+      }
+
+      /* 1-Tap Mobile 2-Pane Switcher */
+      .mobile-switcher {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 10px max(14px, env(safe-area-inset-right)) 0 max(14px, env(safe-area-inset-left));
+      }
+
+      .focus-mini-badge {
+        appearance: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        min-height: 44px;
+        padding: 0 11px;
+        border-radius: var(--radius-md);
+        border: 1px solid var(--line);
+        background-color: var(--surface);
+        color: var(--ink);
+        font-size: 12.5px;
+        font-weight: 600;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+
+      .focus-mini-badge.is-done {
+        border-color: var(--jade-border);
+        background-color: var(--jade-soft);
+        color: var(--jade);
+      }
+
+      .pane-switch {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        background-color: var(--well);
+        border: 1px solid var(--line);
+        border-radius: var(--radius-md);
+        padding: 2px;
+        gap: 2px;
+        flex: 0 0 auto;
+      }
+
+      .pane-btn {
+        appearance: none;
+        min-height: 44px;
+        min-width: 78px;
+        padding: 0 12px;
+        border: 1px solid transparent;
+        border-radius: var(--radius-sm);
+        background: transparent;
+        color: var(--ink-muted);
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+
+      .pane-btn.is-active {
+        background-color: var(--surface);
+        color: var(--signal);
+        border-color: var(--line);
+      }
+
+      .workbench {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 10px max(14px, env(safe-area-inset-right)) 28px max(14px, env(safe-area-inset-left));
+        gap: 14px;
+      }
+
+      .workbench[data-mobile-view="radar"] .desk-rail {
+        display: none;
+      }
+
+      .workbench[data-mobile-view="desk"] .radar-sheet {
+        display: none;
+      }
+
+      .desk-rail {
+        position: static;
+        max-height: none;
+        overflow: visible;
+      }
+
+      .desk-section {
+        padding: 14px;
+      }
+
+      /* Mobile >= 44x44px Touch Targets */
+      .custom-check {
+        width: 44px;
+        height: 44px;
+      }
+
+      .focus-row {
+        grid-template-columns: 18px 44px minmax(0, 1fr);
+      }
+
+      .focus-input,
+      .text-input,
+      .btn-primary,
+      .search-input {
+        min-height: 44px;
+        height: 44px;
+      }
+
+      .btn-ghost,
+      .todo-del,
+      .row-action-btn,
+      .toolbar-action-btn,
+      .summary-toggle,
+      .toast-undo-btn {
+        min-height: 44px;
+        min-width: 44px;
+      }
+
+      .btn-ghost {
+        padding: 0 12px;
+      }
+
+      .row-action-btn {
+        padding: 0 11px;
+      }
+
+      .radar-toolbar {
+        position: static;
+        padding: 10px 12px;
+        gap: 8px;
+      }
+
+      .tab-group {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 4px;
+      }
+
+      .tab-btn {
+        height: 44px;
+        padding: 0 4px;
+        font-size: 12.5px;
+        text-align: center;
+      }
+
+      .radar-controls {
+        width: 100%;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .search-box {
+        flex: 1 1 100%;
+        max-width: none;
+      }
+
+      .toolbar-action-btn {
+        flex: 1 1 calc(50% - 4px);
+      }
+
+      .active-filter-bar {
+        padding: 8px 12px;
+      }
+
+      .radar-body {
+        padding: 4px 12px 16px;
+      }
+
+      .feed-row {
+        grid-template-columns: 46px minmax(0, 1fr);
+        gap: 10px;
+        padding: 13px 0;
+      }
+
+      .signal-score {
+        min-width: 46px;
+        font-size: 12px;
+      }
+
+      .feed-main {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+      }
+
+      .feed-row-top {
+        display: contents;
+      }
+
+      .feed-title-link,
+      .feed-title-text {
+        order: 1;
+      }
+
+      .paper-summary {
+        order: 2;
+      }
+
+      .summary-toggle {
+        order: 3;
+        align-self: flex-start;
+        margin: -6px 0 -4px;
+        padding: 0 2px;
+      }
+
+      .feed-meta {
+        order: 4;
+        margin-top: 6px;
+        gap: 4px 10px;
+      }
+
+      .feed-actions {
+        order: 5;
+        width: 100%;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 8px;
+      }
+
+      .meta-link {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        padding: 0 2px;
+        margin: -8px 0;
+      }
+
+      .chip-group {
+        gap: 2px 6px;
+        margin-top: 4px;
+        width: 100%;
+      }
+
+      .keyword-chip,
+      .chip-more-btn {
+        min-height: 44px;
+        min-width: 44px;
+        padding: 6px 0;
+        margin: -6px 0;
+      }
+
+      .keyword-chip.is-mobile-overflow {
+        display: none;
+      }
+
+      .chip-group.is-expanded .keyword-chip.is-mobile-overflow {
+        display: inline-flex;
+      }
+
+      .chip-more-btn {
+        display: inline-flex;
+      }
+
+      .chip-group.is-expanded .chip-more-btn {
+        display: none;
+      }
+
+      .desk-footer {
+        padding: 0 max(14px, env(safe-area-inset-right)) calc(18px + env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+      }
+
+      .toast-region {
+        left: calc(14px + env(safe-area-inset-left));
+        right: calc(14px + env(safe-area-inset-right));
+        bottom: calc(14px + env(safe-area-inset-bottom));
+        max-width: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">본문으로 건너뛰기</a>
+
+  <header id="masthead" class="masthead">
+    <div class="masthead-inner">
+      <div class="masthead-time-block">
+        <div class="masthead-clock-line">
+          <span id="live-clock" class="live-clock">--:--:--</span>
+          <span id="live-date" class="live-date tabular">--월 --일 (-)</span>
+        </div>
+        <div class="masthead-date-greeting">
+          <h1 id="live-greeting" class="live-greeting">좋은 아침입니다</h1>
+          <span id="sync-status" class="sync-badge tabular" role="status" aria-live="polite" aria-atomic="true">
+            <span class="sync-dot" aria-hidden="true"></span>
+            <span id="sync-status-text">스냅샷 기준</span>
+          </span>
+        </div>
+      </div>
+
+      <div class="telemetry-strip" aria-label="날씨 및 환율 요약">
+        <div class="telemetry-cell">
+          <div class="telemetry-main tabular">
+            <span id="weather-main">서울 --°C</span>
+          </div>
+          <span id="weather-sub" class="telemetry-sub tabular">체감 --°, 습도 --%</span>
+        </div>
+        <div class="telemetry-cell">
+          <div class="telemetry-main tabular">
+            <span class="mono" translate="no">USD</span>
+            <span id="fx-hero-rate" class="mono">--</span>
+            <span id="fx-hero-delta" class="mono">--</span>
+          </div>
+          <span id="fx-hero-sub" class="telemetry-sub tabular">전 영업일 대비</span>
+        </div>
+      </div>
+
+      <div class="masthead-actions">
+        <button id="refresh-btn" type="button" class="icon-btn" aria-label="실시간 데이터 새로고침">
+          <svg class="icon-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M16.5 10a6.5 6.5 0 1 1-1.9-4.6L16.5 7.3" />
+            <path d="M16.5 3.5v3.8h-3.8" />
+          </svg>
+          <span class="btn-label">새로고침</span>
+        </button>
+        <button id="theme-btn" type="button" class="icon-btn" aria-pressed="false" aria-label="다크 모드 전환">
+          <svg class="icon-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="10" cy="10" r="6.5" />
+            <path d="M10 3.5a6.5 6.5 0 0 1 0 13V3.5z" fill="currentColor" stroke="none" />
+          </svg>
+          <span id="theme-btn-label" class="btn-label">다크</span>
+        </button>
+      </div>
+    </div>
+
+    <div
+      id="workday-filament"
+      class="workday-filament"
+      role="progressbar"
+      aria-label="근무 시간 진행률 (09:00–18:00 KST)"
+      aria-valuemin="0"
+      aria-valuemax="100"
+      aria-valuenow="0"
+      title="근무 시간 진행률 (09:00–18:00 KST)"
+    >
+      <div id="workday-filament-fill" class="workday-filament-fill"></div>
+    </div>
+  </header>
+
+  <nav class="mobile-switcher" aria-label="모바일 화면 전환">
+    <button id="mobile-focus-jump" type="button" class="focus-mini-badge tabular" aria-label="오늘의 핵심 목표 보기">
+      <span>핵심 목표</span>
+      <span id="mobile-focus-count" class="mono">0/3</span>
+    </button>
+    <div class="pane-switch" role="group" aria-label="패널 선택">
+      <button type="button" class="pane-btn" data-view="desk" aria-pressed="false">내 데스크</button>
+      <button type="button" class="pane-btn is-active" data-view="radar" aria-pressed="true">레이더</button>
+    </div>
+  </nav>
+
+  <main id="main-content" class="workbench" data-mobile-view="radar" tabindex="-1">
+    <aside class="desk-rail" aria-label="개인 데스크">
+      <section class="desk-section" aria-labelledby="focus-heading">
+        <div class="desk-head">
+          <h2 id="focus-heading" class="desk-title">오늘의 핵심 목표</h2>
+          <span id="focus-progress-text" class="desk-badge mono">0/3 완료</span>
+        </div>
+        <div class="focus-track" aria-hidden="true">
+          <div id="focus-progress-fill" class="focus-fill"></div>
+        </div>
+        <ol id="focus-list" class="focus-list"></ol>
+      </section>
+
+      <section class="desk-section" aria-labelledby="todo-heading">
+        <div class="desk-head">
+          <div class="desk-head-left">
+            <h2 id="todo-heading" class="desk-title">데일리 체크리스트</h2>
+            <span id="todo-count-badge" class="desk-badge mono">0/0</span>
+          </div>
+          <button id="clear-done-btn" type="button" class="btn-ghost" disabled>완료 정리</button>
+        </div>
+        <form id="todo-form" class="todo-form" novalidate>
+          <label for="todo-input" class="visually-hidden">새 할 일 입력</label>
+          <input id="todo-input" name="todo-item" type="text" class="text-input" placeholder="할 일을 입력하고 Enter…" autocomplete="off" />
+          <button type="submit" class="btn-primary">추가</button>
+        </form>
+        <ul id="todo-list" class="todo-list"></ul>
+        <p id="todo-empty" class="empty-note" hidden>등록된 할 일이 없습니다. 위 입력창에 오늘 처리할 항목을 적어 보세요.</p>
+      </section>
+
+      <section class="desk-section" aria-labelledby="fx-heading">
+        <div class="desk-head">
+          <div class="desk-head-left">
+            <h2 id="fx-heading" class="desk-title">환율 추이 (14일)</h2>
+            <span id="fx-period-delta" class="desk-badge mono">--</span>
+          </div>
+          <span id="fx-asof" class="desk-badge tabular">기준일 --</span>
+        </div>
+        <div class="fx-instrument">
+          <div class="fx-readout">
+            <span id="fx-hover-date" class="fx-readout-date tabular">최근 영업일</span>
+            <span id="fx-hover-rate" class="fx-readout-rate">-- 원</span>
+          </div>
+          <div id="fx-svg-wrap"></div>
+          <div class="fx-grid">
+            <div class="fx-cell">
+              <span class="fx-cell-label" translate="no">USD</span>
+              <span id="fx-usd" class="fx-cell-value">--</span>
+            </div>
+            <div class="fx-cell">
+              <span class="fx-cell-label" translate="no">EUR</span>
+              <span id="fx-eur" class="fx-cell-value">--</span>
+            </div>
+            <div class="fx-cell">
+              <span class="fx-cell-label" translate="no">100 JPY</span>
+              <span id="fx-jpy" class="fx-cell-value">--</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="desk-section" aria-labelledby="memo-heading">
+        <div class="desk-head">
+          <h2 id="memo-heading" class="desk-title">빠른 메모</h2>
+          <button id="copy-memo-btn" type="button" class="btn-ghost" disabled>복사</button>
+        </div>
+        <label for="memo-area" class="visually-hidden">빠른 메모</label>
+        <textarea id="memo-area" name="quick-memo" class="memo-area" autocomplete="off" placeholder="아이디어, 회의 메모, 참고 링크를 적어 두세요…"></textarea>
+        <div class="memo-footer">
+          <span id="memo-count" class="tabular">0자</span>
+          <span id="memo-status" class="memo-status tabular" role="status" aria-live="polite">자동 저장</span>
+        </div>
+      </section>
+    </aside>
+
+    <section class="radar-sheet" aria-label="AI 및 테크 레이더">
+      <div class="radar-toolbar">
+        <div class="tab-group" role="tablist" aria-label="피드 분류">
+          <button type="button" id="tab-all" class="tab-btn is-active" data-tab="all" role="tab" aria-selected="true" aria-controls="radar-tabpanel" tabindex="0">전체</button>
+          <button type="button" id="tab-papers" class="tab-btn" data-tab="papers" role="tab" aria-selected="false" aria-controls="radar-tabpanel" tabindex="-1">AI 논문</button>
+          <button type="button" id="tab-tech" class="tab-btn" data-tab="tech" role="tab" aria-selected="false" aria-controls="radar-tabpanel" tabindex="-1">테크 화제</button>
+          <button type="button" id="tab-bookmarks" class="tab-btn tabular" data-tab="bookmarks" role="tab" aria-selected="false" aria-controls="radar-tabpanel" tabindex="-1">북마크 (0)</button>
+        </div>
+
+        <div class="radar-controls">
+          <div class="search-box">
+            <label for="radar-search" class="visually-hidden">키워드 검색</label>
+            <input id="radar-search" name="radar-search" type="search" class="search-input" placeholder="키워드 검색 (/)…" autocomplete="off" spellcheck="false" />
+          </div>
+          <button id="sort-btn" type="button" class="btn-ghost toolbar-action-btn" aria-pressed="false" aria-label="정렬 전환">기본순</button>
+          <button id="copy-briefing-btn" type="button" class="btn-ghost toolbar-action-btn">브리핑 복사</button>
+        </div>
+      </div>
+
+      <div id="active-filter-bar" class="active-filter-bar" hidden>
+        <span>적용된 필터</span>
+        <span id="active-keyword-label" class="active-tag-chip" translate="no"></span>
+        <button id="clear-keyword-btn" type="button" class="btn-ghost">필터 해제</button>
+      </div>
+
+      <div id="radar-tabpanel" class="radar-body" role="tabpanel" aria-labelledby="tab-all"></div>
+    </section>
+  </main>
+
+  <footer class="desk-footer">
+    <div class="footer-bar">
+      <span>데이터 출처: <span translate="no">Open-Meteo</span>, <span translate="no">Frankfurter</span>, <span translate="no">Hugging Face</span>, <span translate="no">Hacker News</span> — 개인 메모와 체크리스트는 이 브라우저에만 저장됩니다.</span>
+      <button id="shortcut-toggle-btn" type="button" class="btn-ghost" aria-expanded="false" aria-controls="shortcut-panel">
+        <span class="mono" translate="no">?</span> 단축키
+      </button>
+    </div>
+    <div id="shortcut-panel" class="shortcut-panel" hidden>
+      <span class="shortcut-item"><kbd class="kbd" translate="no">/</kbd> 검색 포커스</span>
+      <span class="shortcut-item"><kbd class="kbd" translate="no">1</kbd>–<kbd class="kbd" translate="no">4</kbd> 탭 전환</span>
+      <span class="shortcut-item"><kbd class="kbd" translate="no">s</kbd> 인기순·기본순 전환</span>
+      <span class="shortcut-item"><kbd class="kbd" translate="no">r</kbd> 실시간 새로고침</span>
+      <span class="shortcut-item"><kbd class="kbd" translate="no">d</kbd> 테마 전환</span>
+      <span class="shortcut-item"><kbd class="kbd" translate="no">Esc</kbd> 필터 해제</span>
+      <span class="shortcut-item"><kbd class="kbd" translate="no">←</kbd>/<kbd class="kbd" translate="no">→</kbd> 환율 차트 탐색</span>
+    </div>
+  </footer>
+
+  <div id="toast-region" class="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script id="seed-data" type="application/json">{"fetchedAtKst":"2026-12-08 16:54 KST","fetchedAtIso":"2026-12-08T16:54:59+09:00","weather":{"city":"서울","temp":7.4,"apparentTemp":4.9,"weatherCode":3,"condition":"흐림","humidity":79,"windSpeed":7.1,"tempMax":8.0,"tempMin":6.1,"precipProb":100,"updatedAt":"2026-12-08T16:45"},"fx":{"asOfDate":"2026-12-07","usdKrw":1312.32,"eurKrw":1425.83,"jpy100Krw":818.0,"deltaAbs":-7.53,"deltaPct":-0.57,"series":[{"date":"2026-11-18","usdKrw":1332.33},{"date":"2026-11-19","usdKrw":1328.45},{"date":"2026-11-20","usdKrw":1339.44},{"date":"2026-11-23","usdKrw":1348.85},{"date":"2026-11-24","usdKrw":1344.51},{"date":"2026-11-25","usdKrw":1345.4},{"date":"2026-11-26","usdKrw":1344.65},{"date":"2026-11-27","usdKrw":1334.9},{"date":"2026-11-30","usdKrw":1330.89},{"date":"2026-12-01","usdKrw":1327.45},{"date":"2026-12-02","usdKrw":1327.39},{"date":"2026-12-03","usdKrw":1321.5},{"date":"2026-12-04","usdKrw":1319.85},{"date":"2026-12-07","usdKrw":1312.32}]},"papers":[{"id":"2612.11533","title":"LoopMax: Aggressive Speculative Decoding for Looped Transformers","url":"https://huggingface.co/papers/2612.11533","arxivUrl":"https://arxiv.org/abs/2612.11533","upvotes":6,"publishedAt":"2026-12-06T19:00:00.000Z","summary":"LoopMax is a speculative decoding framework for looped Transformers that reuses pretrained weights and final-loop prefix KV cache to draft tokens in parallel at shallow depth and verifies across recurrent depths, yielding large decoding speedups and longer acceptance lengths.","keywords":["Looped Transformers","shared Transformer blocks","recurrent depths","decoding latency"]},{"id":"2612.10935","title":"ManyUp: Multi-View Any Feature Upsampling","url":"https://huggingface.co/papers/2612.10935","arxivUrl":"https://arxiv.org/abs/2612.10935","upvotes":23,"publishedAt":"2026-12-03T19:00:00.000Z","summary":"Lifting 2D features from pretrained visual foundation models (VFMs) onto reconstructed 3D geometry is a compelling paradigm for open-world 3D scene understanding, yet it faces two tightly coupled challenges: coarse patch resolution and cross-view inconsistency. Existing approaches address these issues in isolation. We introduce ManyUp (Multi-view Any Feature Upsampling), a feature-agnostic framework that jointly upsamples and aggregates multi-view features from any frozen VFM in a single feed-forward pass. Learning correspondences implicitly via all-to-all cross-view attention scales poorly to dense pixel queries and tends to overfit to a specific backbone. Instead, we use dense 3D pointmaps readily available from geometric foundation models as an explicit geometric bridge across views. Specifically, ManyUp extends the local 2D window attention to a multi-view 3D neighborhood, in which each high-resolution pixel query attends to its K nearest 3D patches across all views. Trained once, ManyUp generalizes zero-shot to unseen VFMs while preserving their native feature spaces. Across 2D and 3D tasks including open-vocabulary segmentation, mask transfer, part segmentation, part-aware grasping, and robot manipulation policy learning, ManyUp consistently outperforms prior upsampling and lifting baselines, and matches or surpasses recent self-supervised 3D foundation models under 3D linear probing.","keywords":[]},{"id":"2612.11007","title":"ReEmbody: Cross-Embodiment Robot Learning via Zero-Shot Data Transfer","url":"https://huggingface.co/papers/2612.11007","arxivUrl":"https://arxiv.org/abs/2612.11007","upvotes":20,"publishedAt":"2026-12-06T19:00:00.000Z","summary":"Robot datasets continue to grow, yet a new embodiment can still lack training data for tasks already demonstrated on other robots. Differences in mechanics, action interfaces, and camera observations limit the transfer of these recordings, creating a gap between the availability of robot data and its usability across embodiments. We present ReEmbody, a framework for zero-shot cross-embodiment data transfer that converts source demonstrations into real-ready training data without collecting task-specific target demonstrations. To preserve task relations and interaction order across embodiments, ReEmbody binds predefined task-family relation contracts to reconstructed source objects and extracts contact and timing evidence through source replay. These cues guide an LLM agent to develop controllers with target-specific grasps and motions and refine them through measured task and physical feedback. Accepted executions are rendered in a target workspace model, producing synchronized target-camera observations paired with target actions for policy fine-tuning. Across three tasks on two differently configured real robots, policies fine-tuned on the transferred data achieve 78.3-85.0% mean success without further real-world training. Across 16 RoboTwin 2.0 task-body pairs, ReEmbody achieves 67.7% controller success and 51.8% learned-policy success, compared with 50.9% and 33.3% for our RoboTwin code-generation baseline.","keywords":[]},{"id":"2611.35389","title":"CarryQ: Temporal Error Compensation for Robot Action Tokenization","url":"https://huggingface.co/papers/2611.35389","arxivUrl":"https://arxiv.org/abs/2611.35389","upvotes":1,"publishedAt":"2026-11-25T19:00:00.000Z","summary":"A residual-feedback encoder for robot action tokenization coordinates errors across time to reduce cumulative command error and improve replay and real-robot insertion success under fixed token budgets.","keywords":["robot action tokenization","residual-feedback encoder","codebook","decoder"]},{"id":"2611.40377","title":"StepJEPA: Step-Level Joint-Embedding Prediction as a Paradigm for Adaptive Latent Reasoning in Language Models","url":"https://huggingface.co/papers/2611.40377","arxivUrl":"https://arxiv.org/abs/2611.40377","upvotes":1,"publishedAt":"2026-12-06T19:00:00.000Z","summary":"StepJEPA encodes logical steps into latent blocks and trains a shared autoregressive transformer with a JEPA transition loss, collapse regularization, joint step decoding, and adaptive halting to improve latent reasoning and depth extrapolation.","keywords":["Chain-of-thought (CoT)","token-by-token generation","latent-reasoning paradigms","indirect language-modeling supervision"]},{"id":"2612.01093","title":"Revisiting SPIR-Based PSI: A Computational Perspective","url":"https://huggingface.co/papers/2612.01093","arxivUrl":"https://arxiv.org/abs/2612.01093","upvotes":0,"publishedAt":"2026-11-30T19:00:00.000Z","summary":"Private Information Retrieval (PIR) and Private Set Intersection (PSI) are fundamental privacy-enhancing primitives with growing relevance in cloud-based applications. In the multi-server setting, information-theoretically secure PSI can be obtained from information-theoretically secure symmetric PIR. We extend this connection to the single-server setting by relaxing the security requirement from information-theoretic to computational guarantees. Our main result shows that any com- putationally secure symmetric PIR protocol can be transformed into a computationally secure PSI scheme, enabling a generic way to define new PSI schemes under widely used cryptographic assumptions.","keywords":[]},{"id":"2612.10880","title":"PATHOS: Evaluating Emotional Narration in LLM-Generated Long-Form News","url":"https://huggingface.co/papers/2612.10880","arxivUrl":"https://arxiv.org/abs/2612.10880","upvotes":1,"publishedAt":"2026-12-06T19:00:00.000Z","summary":"PATHOS evaluates emotional narrative in long-form LLM-generated news, showing that LLM articles place readers at greater emotional distance, shift arousal peaks earlier, and use fewer emotion categories than human reporting, with model-specific differences and factual enrichment reducing distance but not emotion dynamics.","keywords":["large language models (LLMs)","frontier LLMs","GPT-5.4","Qwen3-Max"]},{"id":"2612.11222","title":"Seoul Drive Model: Turning Real-World Streets into Programmable Driving Worlds","url":"https://huggingface.co/papers/2612.11222","arxivUrl":"https://arxiv.org/abs/2612.11222","upvotes":74,"publishedAt":"2026-12-06T19:00:00.000Z","summary":"A programmable driving world model couples city-scale traffic simulation with video generation to ground both streets and traffic, enabling what-if questions about real cities.","keywords":["world models","video generation","street-view images","city-scale traffic simulation"]}],"stories":[{"id":"50803268","title":"Allstate CEO: widespread tech outage was 'necessary' and done 'intentionally'","url":"https://techcrunch.com/2026/12/07/allstate-ceo-says-widespread-tech-outage-was-necessary-and-done-intentionally/","hnUrl":"https://news.ycombinator.com/item?id=50803268","domain":"techcrunch.com","score":228,"comments":107,"by":"wglb","time":1796694188,"tag":"Tech"},{"id":"50800677","title":"Unprivileged users can hijack TCP ports on Linux kernels since 4.11","url":"https://www.openwall.com/lists/oss-security/2026/12/07/3","hnUrl":"https://news.ycombinator.com/item?id=50800677","domain":"openwall.com","score":566,"comments":133,"by":"acossta","time":1796677586,"tag":"Tech"},{"id":"50798828","title":"Thank You HN: Six Years of Mathematics","url":"https://news.ycombinator.com/item?id=50798828","hnUrl":"https://news.ycombinator.com/item?id=50798828","domain":"news.ycombinator.com","score":905,"comments":103,"by":"susam","time":1796669169,"tag":"Tech"},{"id":"50803168","title":"Finding a zero-day RCE in Zoom's custom video codec","url":"https://mrbruh.com/zoom/","hnUrl":"https://news.ycombinator.com/item?id=50803168","domain":"mrbruh.com","score":167,"comments":25,"by":"mtlynch","time":1796693575,"tag":"Tech"},{"id":"50797973","title":"Ask HN: Is learning a waste of time?","url":"https://news.ycombinator.com/item?id=50797973","hnUrl":"https://news.ycombinator.com/item?id=50797973","domain":"news.ycombinator.com","score":609,"comments":527,"by":"dylanhouli","time":1796665056,"tag":"Tech"},{"id":"50803387","title":"Neural Deformable Optimizer: a learned iterative solver for cloth simulation","url":"https://zhoujingyu.com/nedo/","hnUrl":"https://news.ycombinator.com/item?id=50803387","domain":"zhoujingyu.com","score":95,"comments":11,"by":"lnyan","time":1796695403,"tag":"AI"},{"id":"50800830","title":"21-year-old Linux kernel flaw enables firewall bypass via crafted IPv6 packets","url":"https://orca.security/resources/blog/21-year-old-linux-kernel-flaw-enables-firewall-bypass-via-crafted-ipv6-packets/","hnUrl":"https://news.ycombinator.com/item?id=50800830","domain":"orca.security","score":247,"comments":78,"by":"talboren","time":1796678441,"tag":"Tech"},{"id":"50776954","title":"From a 2000 Motorola T900 pager to an ESP32 Meshtastic node","url":"https://est900.com/writeup","hnUrl":"https://news.ycombinator.com/item?id=50776954","domain":"est900.com","score":27,"comments":1,"by":"titusblair","time":1796498864,"tag":"Tech"},{"id":"50797510","title":"They are vibecoding in the field","url":"https://fig.blue/posts/they-are-vibecoding-in-the-field/","hnUrl":"https://news.ycombinator.com/item?id=50797510","domain":"fig.blue","score":536,"comments":296,"by":"nathanfig","time":1796662854,"tag":"Tech"},{"id":"50796504","title":"Ask HN: Is AI \"Skill\" Irrelevant?","url":"https://news.ycombinator.com/item?id=50796504","hnUrl":"https://news.ycombinator.com/item?id=50796504","domain":"news.ycombinator.com","score":309,"comments":277,"by":"nonethewiser","time":1796657946,"tag":"AI"},{"id":"50799662","title":"Cohere Transcribe 2: Open-Weight Speech Recognition","url":"https://cohere.com/blog/transcribe-2","hnUrl":"https://news.ycombinator.com/item?id=50799662","domain":"cohere.com","score":346,"comments":104,"by":"handfuloflight","time":1796672994,"tag":"Tech"},{"id":"50799160","title":"Show HN: I found a dead Microsoft URL on a $3 shirt and registered it","url":"https://defyallchallenges.com/", "hnUrl":"https://news.ycombinator.com/item?id=50799160","domain":"defyallchallenges.com","score":314,"comments":69,"by":"blnkhz","time":1796670684,"tag":"Tech"}]}</script>
+
+  <script>
+    (() => {
+      'use strict';
+
+      // 기상청 WMO 코드 한국어 매핑
+      const WEATHER_KO = {
+        0: '맑음', 1: '대체로 맑음', 2: '구름 조금', 3: '흐림',
+        45: '안개', 48: '짙은 안개',
+        51: '가벼운 이슬비', 53: '이슬비', 55: '강한 이슬비',
+        61: '약한 비', 63: '비', 65: '강한 비',
+        71: '약한 눈', 73: '눈', 75: '강한 눈',
+        80: '소나기', 81: '강한 소나기', 82: '폭우',
+        85: '약한 눈보라', 86: '눈보라',
+        95: '뇌우', 96: '우박 동반 뇌우', 99: '강한 우박 뇌우'
+      };
+
+      const AI_RE = /\b(ai|llm|llms|gpt|claude|gemini|openai|anthropic|deepmind|transformer|diffusion|neural|agent|agents|rag|embedding|embeddings|gpu|cuda|tensor|ml|machine learning|deep learning|reasoning|vlm|lora|fine-?tun|quantiz|inference|langchain|langgraph|mcp|weights|benchmark|tokenizer)\b/i;
+
+      const FOCUS_PLACEHOLDERS = [
+        '첫 번째 핵심 과제를 입력하세요…',
+        '두 번째 핵심 과제를 입력하세요…',
+        '세 번째 핵심 과제를 입력하세요…'
+      ];
+
+      const WEEKDAYS_KO = ['일', '월', '화', '수', '목', '금', '토'];
+      const VALID_TABS = new Set(['all', 'papers', 'tech', 'bookmarks']);
+      const VALID_SORTS = new Set(['default', 'popular']);
+      const VALID_VIEWS = new Set(['desk', 'radar']);
+
+      const STORAGE_PREFIX = 'daily-desk-v1';
+      const KEY_THEME = `${STORAGE_PREFIX}:theme`;
+      const KEY_MEMO = `${STORAGE_PREFIX}:memo`;
+      const KEY_BOOKMARKS = `${STORAGE_PREFIX}:bookmarks`;
+      const KEY_CACHE = `${STORAGE_PREFIX}:cache`;
+      const KEY_VIEW = `${STORAGE_PREFIX}:view`;
+
+      const krwFormatter = new Intl.NumberFormat('ko-KR', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
+      const intFormatter = new Intl.NumberFormat('ko-KR', {
+        maximumFractionDigits: 0
+      });
+
+      // --- 유틸리티 및 검증 ---
+
+      function getKstNow() {
+        const now = new Date();
+        const parts = new Intl.DateTimeFormat('sv-SE', {
+          timeZone: 'Asia/Seoul',
+          year: 'numeric',
+          month: '2-digit',
+          day: '2-digit',
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit',
+          hour12: false
+        }).formatToParts(now);
+
+        const map = {};
+        for (const p of parts) {
+          if (p.type !== 'literal') map[p.type] = p.value;
+        }
+        const y = Number(map.year);
+        const m = Number(map.month);
+        const d = Number(map.day);
+        const rawH = Number(map.hour);
+        const hh = rawH === 24 ? 0 : rawH;
+        const mm = Number(map.minute);
+        const ss = Number(map.second);
+        const pad2 = (n) => String(n).padStart(2, '0');
+        const dateKey = `${map.year}-${map.month}-${map.day}`;
+        const timeStr = `${pad2(hh)}:${pad2(mm)}:${pad2(ss)}`;
+        const hmStr = `${pad2(hh)}:${pad2(mm)}`;
+        const dtObj = new Date(Date.UTC(y, m - 1, d));
+        const dayName = WEEKDAYS_KO[dtObj.getUTCDay()];
+        return { now, dateKey, y, m, d, hh, mm, ss, timeStr, hmStr, dayName };
+      }
+
+      function getFocusKey(dateKey) {
+        return `${STORAGE_PREFIX}:focus:${dateKey}`;
+      }
+
+      function getTodosKey(dateKey) {
+        return `${STORAGE_PREFIX}:todos:${dateKey}`;
+      }
+
+      function readStorage(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          if (raw === null) return fallback;
+          return JSON.parse(raw);
+        } catch (err) {
+          console.warn('localStorage read failed:', key, err);
+          return fallback;
+        }
+      }
+
+      function writeStorage(key, value) {
+        try {
+          localStorage.setItem(key, JSON.stringify(value));
+          return true;
+        } catch (err) {
+          console.warn('localStorage write failed:', key, err);
+          return false;
+        }
+      }
+
+      function toFiniteNumber(val) {
+        if (typeof val === 'boolean' || val === null || val === undefined || val === '') {
+          return NaN;
+        }
+        const n = Number(val);
+        return Number.isFinite(n) ? n : NaN;
+      }
+
+      function requireFinite(val, label) {
+        const n = toFiniteNumber(val);
+        if (!Number.isFinite(n)) {
+          throw new Error(`Invalid numeric field: ${label}`);
+        }
+        return n;
+      }
+
+      function safeHttpUrl(url) {
+        if (typeof url !== 'string') return null;
+        const trimmed = url.trim();
+        if (!/^https?:\/\//i.test(trimmed)) return null;
+        try {
+          const parsed = new URL(trimmed);
+          if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') return null;
+          return parsed.href;
+        } catch {
+          return null;
+        }
+      }
+
+      function formatKrw(num) {
+        const n = toFiniteNumber(num);
+        return Number.isFinite(n) ? krwFormatter.format(n) : '--';
+      }
+
+      function formatRelativeTime(unixSec) {
+        const ts = toFiniteNumber(unixSec);
+        if (!Number.isFinite(ts) || ts <= 0) return '';
+        const diffSec = Math.max(0, Math.floor(Date.now() / 1000) - ts);
+        if (diffSec < 3600) return `${Math.max(1, Math.floor(diffSec / 60))}분 전`;
+        if (diffSec < 86400) return `${Math.floor(diffSec / 3600)}시간 전`;
+        return `${Math.floor(diffSec / 86400)}일 전`;
+      }
+
+      function makeId(prefix) {
+        return `${prefix}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`;
+      }
+
+      function safeDomId(prefix, raw) {
+        return `${prefix}-${String(raw || '').replace(/[^a-zA-Z0-9_-]/g, '_')}`;
+      }
+
+      // --- 데이터 정제기 (API 응답 및 localStorage 공통) ---
+
+      function sanitizeFocus(raw) {
+        return [0, 1, 2].map((i) => {
+          const item = (Array.isArray(raw) && raw[i] && typeof raw[i] === 'object') ? raw[i] : {};
+          return {
+            text: typeof item.text === 'string' ? item.text : '',
+            done: Boolean(item.done)
+          };
+        });
+      }
+
+      function sanitizeTodos(raw) {
+        if (!Array.isArray(raw)) return [];
+        const seen = new Set();
+        const out = [];
+        for (let i = 0; i < raw.length; i += 1) {
+          const item = raw[i];
+          if (!item || typeof item !== 'object' || typeof item.text !== 'string') continue;
+          const text = item.text.trim();
+          if (!text) continue;
+          let id = (typeof item.id === 'string' && item.id.trim()) ? item.id.trim() : makeId(`todo-${i}`);
+          while (seen.has(id)) id = makeId(`todo-${i}`);
+          seen.add(id);
+          out.push({
+            id,
+            text,
+            done: Boolean(item.done)
+          });
+        }
+        return out;
+      }
+
+      function sanitizePaper(raw) {
+        if (!raw || typeof raw !== 'object') return null;
+        const id = typeof raw.id === 'string' || typeof raw.id === 'number' ? String(raw.id).trim() : '';
+        const title = typeof raw.title === 'string' ? raw.title.trim() : '';
+        if (!id || !title) return null;
+        const encodedId = encodeURIComponent(id);
+        const up = toFiniteNumber(raw.upvotes);
+        const keywords = Array.isArray(raw.keywords)
+          ? raw.keywords.map((k) => (typeof k === 'string' ? k.trim() : '')).filter(Boolean).slice(0, 6)
+          : [];
+        return {
+          id,
+          title,
+          url: safeHttpUrl(raw.url) || `https://huggingface.co/papers/${encodedId}`,
+          arxivUrl: safeHttpUrl(raw.arxivUrl) || `https://arxiv.org/abs/${encodedId}`,
+          upvotes: Number.isFinite(up) && up >= 0 ? Math.floor(up) : 0,
+          publishedAt: typeof raw.publishedAt === 'string' ? raw.publishedAt : '',
+          summary: typeof raw.summary === 'string' ? raw.summary.replace(/\s+/g, ' ').trim() : '',
+          keywords
+        };
+      }
+
+      function sanitizeStory(raw) {
+        if (!raw || typeof raw !== 'object') return null;
+        const id = typeof raw.id === 'string' || typeof raw.id === 'number' ? String(raw.id).trim() : '';
+        const title = typeof raw.title === 'string' ? raw.title.trim() : '';
+        if (!id || !title) return null;
+        const encodedId = encodeURIComponent(id);
+        const hnUrl = safeHttpUrl(raw.hnUrl) || `https://news.ycombinator.com/item?id=${encodedId}`;
+        const url = safeHttpUrl(raw.url) || hnUrl;
+        let domain = typeof raw.domain === 'string' ? raw.domain.trim() : '';
+        if (!domain) {
+          try {
+            domain = new URL(url).hostname.replace(/^www\./, '');
+          } catch {
+            domain = 'news.ycombinator.com';
+          }
+        }
+        const score = toFiniteNumber(raw.score);
+        const comments = toFiniteNumber(raw.comments);
+        const time = toFiniteNumber(raw.time);
+        return {
+          id,
+          title,
+          url,
+          hnUrl,
+          domain,
+          score: Number.isFinite(score) && score >= 0 ? Math.floor(score) : 0,
+          comments: Number.isFinite(comments) && comments >= 0 ? Math.floor(comments) : 0,
+          by: typeof raw.by === 'string' ? raw.by.trim() : '',
+          time: Number.isFinite(time) && time >= 0 ? Math.floor(time) : 0,
+          tag: raw.tag === 'AI' ? 'AI' : (AI_RE.test(title) ? 'AI' : 'Tech')
+        };
+      }
+
+      function sanitizeBookmarks(raw) {
+        if (!raw || typeof raw !== 'object') return { papers: [], stories: [] };
+        const papers = [];
+        const seenP = new Set();
+        if (Array.isArray(raw.papers)) {
+          for (const item of raw.papers) {
+            const clean = sanitizePaper(item);
+            if (clean && !seenP.has(clean.id)) {
+              seenP.add(clean.id);
+              papers.push(clean);
+            }
+          }
+        }
+        const stories = [];
+        const seenS = new Set();
+        if (Array.isArray(raw.stories)) {
+          for (const item of raw.stories) {
+            const clean = sanitizeStory(item);
+            if (clean && !seenS.has(clean.id)) {
+              seenS.add(clean.id);
+              stories.push(clean);
+            }
+          }
+        }
+        return { papers, stories };
+      }
+
+      function sanitizeWeatherObj(raw) {
+        if (!raw || typeof raw !== 'object') return null;
+        try {
+          const temp = requireFinite(raw.temp, 'temp');
+          const apparentTemp = requireFinite(raw.apparentTemp, 'apparentTemp');
+          const weatherCode = Math.floor(requireFinite(raw.weatherCode, 'weatherCode'));
+          const humidity = requireFinite(raw.humidity, 'humidity');
+          const windSpeed = requireFinite(raw.windSpeed, 'windSpeed');
+          const tempMax = requireFinite(raw.tempMax, 'tempMax');
+          const tempMin = requireFinite(raw.tempMin, 'tempMin');
+          const precipProb = requireFinite(raw.precipProb, 'precipProb');
+          return {
+            city: typeof raw.city === 'string' && raw.city.trim() ? raw.city.trim() : '서울',
+            temp,
+            apparentTemp,
+            weatherCode,
+            condition: typeof raw.condition === 'string' && raw.condition.trim()
+              ? raw.condition.trim()
+              : (WEATHER_KO[weatherCode] || `기상코드 ${weatherCode}`),
+            humidity,
+            windSpeed,
+            tempMax,
+            tempMin,
+            precipProb,
+            updatedAt: typeof raw.updatedAt === 'string' ? raw.updatedAt : ''
+          };
+        } catch {
+          return null;
+        }
+      }
+
+      function sanitizeFxObj(raw) {
+        if (!raw || typeof raw !== 'object') return null;
+        try {
+          const usdKrw = requireFinite(raw.usdKrw, 'usdKrw');
+          const eurKrw = requireFinite(raw.eurKrw, 'eurKrw');
+          const jpy100Krw = requireFinite(raw.jpy100Krw, 'jpy100Krw');
+          const deltaAbs = requireFinite(raw.deltaAbs, 'deltaAbs');
+          const deltaPct = requireFinite(raw.deltaPct, 'deltaPct');
+          if (usdKrw <= 0 || eurKrw <= 0 || jpy100Krw <= 0) return null;
+          const series = Array.isArray(raw.series)
+            ? raw.series
+              .filter((pt) => pt && typeof pt === 'object' && typeof pt.date === 'string' && pt.date.trim())
+              .map((pt) => ({ date: pt.date.trim(), usdKrw: toFiniteNumber(pt.usdKrw) }))
+              .filter((pt) => Number.isFinite(pt.usdKrw) && pt.usdKrw > 0)
+            : [];
+          if (series.length < 2) return null;
+          return {
+            asOfDate: typeof raw.asOfDate === 'string' && raw.asOfDate.trim()
+              ? raw.asOfDate.trim()
+              : series[series.length - 1].date,
+            usdKrw,
+            eurKrw,
+            jpy100Krw,
+            deltaAbs,
+            deltaPct,
+            series
+          };
+        } catch {
+          return null;
+        }
+      }
+
+      // --- 초기 데이터 로드 (스냅샷 + 캐시 오버레이) ---
+
+      let dashboardData = {
+        fetchedAtKst: '--',
+        weather: null,
+        fx: null,
+        papers: [],
+        stories: []
+      };
+
+      try {
+        const seedEl = document.getElementById('seed-data');
+        const parsed = JSON.parse(seedEl ? seedEl.textContent : '{}');
+        dashboardData = {
+          fetchedAtKst: typeof parsed.fetchedAtKst === 'string' ? parsed.fetchedAtKst : '--',
+          weather: sanitizeWeatherObj(parsed.weather),
+          fx: sanitizeFxObj(parsed.fx),
+          papers: Array.isArray(parsed.papers) ? parsed.papers.map(sanitizePaper).filter(Boolean) : [],
+          stories: Array.isArray(parsed.stories) ? parsed.stories.map(sanitizeStory).filter(Boolean) : []
+        };
+      } catch (err) {
+        console.warn('Seed data parse failed:', err);
+      }
+
+      let initialDataOrigin = 'snapshot';
+      let initialOriginLabel = `스냅샷 · ${dashboardData.fetchedAtKst}`;
+
+      function applyCacheOverlay(cache) {
+        if (!cache || typeof cache !== 'object') return false;
+        let applied = false;
+        const w = sanitizeWeatherObj(cache.weather);
+        if (w) { dashboardData.weather = w; applied = true; }
+        const fx = sanitizeFxObj(cache.fx);
+        if (fx) { dashboardData.fx = fx; applied = true; }
+        if (Array.isArray(cache.papers)) {
+          const papers = cache.papers.map(sanitizePaper).filter(Boolean);
+          if (papers.length > 0) { dashboardData.papers = papers; applied = true; }
+        }
+        if (Array.isArray(cache.stories)) {
+          const stories = cache.stories.map(sanitizeStory).filter(Boolean);
+          if (stories.length > 0) { dashboardData.stories = stories; applied = true; }
+        }
+        if (applied && typeof cache.savedAtKst === 'string' && cache.savedAtKst.trim()) {
+          dashboardData.fetchedAtKst = cache.savedAtKst.trim();
+        }
+        return applied;
+      }
+
+      const cachedLive = readStorage(KEY_CACHE, null);
+      if (applyCacheOverlay(cachedLive)) {
+        initialDataOrigin = 'cache';
+        initialOriginLabel = `최근 캐시 · ${dashboardData.fetchedAtKst}`;
+      }
+
+      // --- 상태 초기화 & URL 파라미터 복원 ---
+
+      let currentDateKey = getKstNow().dateKey;
+
+      function readUrlParams() {
+        try {
+          const params = new URLSearchParams(window.location.search);
+          const tab = params.get('tab');
+          const q = params.get('q');
+          const kw = params.get('kw');
+          const sort = params.get('sort');
+          const view = params.get('view');
+          return {
+            tab: VALID_TABS.has(tab) ? tab : 'all',
+            search: typeof q === 'string' ? q.trim() : '',
+            keyword: typeof kw === 'string' ? kw.trim() : '',
+            sort: VALID_SORTS.has(sort) ? sort : 'default',
+            view: VALID_VIEWS.has(view) ? view : null
+          };
+        } catch {
+          return { tab: 'all', search: '', keyword: '', sort: 'default', view: null };
+        }
+      }
+
+      const urlInit = readUrlParams();
+      const savedView = readStorage(KEY_VIEW, 'radar');
+      const initialMobileView = urlInit.view || (VALID_VIEWS.has(savedView) ? savedView : 'radar');
+
+      const state = {
+        tab: urlInit.tab,
+        search: urlInit.search,
+        keyword: urlInit.keyword,
+        sort: urlInit.sort,
+        mobileView: initialMobileView,
+        expandedPapers: new Set(),
+        expandedChipRows: new Set(),
+        focus: sanitizeFocus(readStorage(getFocusKey(currentDateKey), null)),
+        todos: sanitizeTodos(readStorage(getTodosKey(currentDateKey), [])),
+        memo: (() => {
+          const v = readStorage(KEY_MEMO, '');
+          return typeof v === 'string' ? v : '';
+        })(),
+        bookmarks: sanitizeBookmarks(readStorage(KEY_BOOKMARKS, null))
+      };
+
+      function syncUrlState() {
+        try {
+          const url = new URL(window.location.href);
+          if (state.tab !== 'all') url.searchParams.set('tab', state.tab);
+          else url.searchParams.delete('tab');
+
+          if (state.search) url.searchParams.set('q', state.search);
+          else url.searchParams.delete('q');
+
+          if (state.keyword) url.searchParams.set('kw', state.keyword);
+          else url.searchParams.delete('kw');
+
+          if (state.sort !== 'default') url.searchParams.set('sort', state.sort);
+          else url.searchParams.delete('sort');
+
+          if (state.mobileView !== 'radar') url.searchParams.set('view', state.mobileView);
+          else url.searchParams.delete('view');
+
+          const nextUrl = url.pathname + url.search + url.hash;
+          window.history.replaceState(null, '', nextUrl);
+        } catch {}
+      }
+
+      // --- Toast & 5초 Undo ---
+
+      const toastRegion = document.getElementById('toast-region');
+      let toastTimer = null;
+      let activeUndoFn = null;
+
+      function dismissToast() {
+        if (toastTimer) {
+          clearTimeout(toastTimer);
+          toastTimer = null;
+        }
+        activeUndoFn = null;
+        toastRegion.replaceChildren();
+      }
+
+      function showToast(message, options = {}) {
+        const { undoLabel, onUndo, durationMs } = options;
+        if (toastTimer) {
+          clearTimeout(toastTimer);
+          toastTimer = null;
+        }
+        activeUndoFn = typeof onUndo === 'function' ? onUndo : null;
+        toastRegion.replaceChildren();
+
+        const card = document.createElement('div');
+        card.className = 'toast-card';
+
+        const msgSpan = document.createElement('span');
+        msgSpan.textContent = message;
+        card.appendChild(msgSpan);
+
+        if (activeUndoFn) {
+          const undoBtn = document.createElement('button');
+          undoBtn.type = 'button';
+          undoBtn.className = 'toast-undo-btn';
+          undoBtn.textContent = undoLabel || '실행 취소';
+          undoBtn.addEventListener('click', () => {
+            const fn = activeUndoFn;
+            dismissToast();
+            if (fn) fn();
+          });
+          card.appendChild(undoBtn);
+        }
+
+        toastRegion.appendChild(card);
+        requestAnimationFrame(() => {
+          card.classList.add('is-visible');
+        });
+
+        const timeout = typeof durationMs === 'number' ? durationMs : (activeUndoFn ? 5000 : 2600);
+        toastTimer = setTimeout(() => {
+          card.classList.remove('is-visible');
+          setTimeout(() => {
+            if (toastRegion.contains(card)) toastRegion.removeChild(card);
+          }, 200);
+          activeUndoFn = null;
+          toastTimer = null;
+        }, timeout);
+      }
+
+      function notifyStorageWriteError() {
+        showToast('브라우저 저장소에 기록하지 못했습니다. 저장 공간이나 시크릿 모드를 확인하세요.', { durationMs: 4200 });
+      }
+
+      // --- 클립보드 복사 (강화된 폴백) ---
+
+      async function copyTextToClipboard(text) {
+        if (typeof text !== 'string' || text.length === 0) return false;
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          try {
+            await navigator.clipboard.writeText(text);
+            return true;
+          } catch {}
+        }
+        // 오프스크린 임시 textarea 폴백 (모바일 선택 잔류 방지 + 반환값 확인 + 포커스 복원)
+        const prevFocus = document.activeElement;
+        let temp = null;
+        try {
+          temp = document.createElement('textarea');
+          temp.value = text;
+          temp.setAttribute('readonly', '');
+          temp.setAttribute('aria-hidden', 'true');
+          temp.style.position = 'fixed';
+          temp.style.top = '-9999px';
+          temp.style.left = '-9999px';
+          temp.style.opacity = '0';
+          document.body.appendChild(temp);
+          temp.focus({ preventScroll: true });
+          temp.select();
+          temp.setSelectionRange(0, text.length);
+          const ok = document.execCommand('copy');
+          return Boolean(ok);
+        } catch {
+          return false;
+        } finally {
+          try {
+            const sel = window.getSelection();
+            if (sel && typeof sel.removeAllRanges === 'function') sel.removeAllRanges();
+          } catch {}
+          if (temp && temp.parentNode) {
+            temp.parentNode.removeChild(temp);
+          }
+          if (prevFocus && prevFocus.isConnected && typeof prevFocus.focus === 'function') {
+            prevFocus.focus({ preventScroll: true });
+          }
+        }
+      }
+
+      // --- 마스트헤드 높이 동기화 (ResizeObserver) ---
+
+      const mastheadEl = document.getElementById('masthead');
+      if (typeof ResizeObserver === 'function' && mastheadEl) {
+        const ro = new ResizeObserver((entries) => {
+          for (const entry of entries) {
+            const box = entry.borderBoxSize && entry.borderBoxSize[0];
+            const h = box ? Math.round(box.blockSize) : Math.round(entry.contentRect.height);
+            if (h > 40) {
+              document.documentElement.style.setProperty('--masthead-h', `${h}px`);
+            }
+          }
+        });
+        ro.observe(mastheadEl);
+      }
+
+      // --- 테마 전환 ---
+
+      const themeBtn = document.getElementById('theme-btn');
+      const themeBtnLabel = document.getElementById('theme-btn-label');
+      const themeColorMeta = document.getElementById('theme-color-meta');
+
+      function applyTheme(theme) {
+        const isDark = theme === 'dark';
+        if (isDark) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+          themeBtn.setAttribute('aria-pressed', 'true');
+          themeBtn.setAttribute('aria-label', '라이트 모드로 전환');
+          themeBtnLabel.textContent = '라이트';
+          if (themeColorMeta) themeColorMeta.setAttribute('content', '#0D1117');
+        } else {
+          document.documentElement.removeAttribute('data-theme');
+          themeBtn.setAttribute('aria-pressed', 'false');
+          themeBtn.setAttribute('aria-label', '다크 모드로 전환');
+          themeBtnLabel.textContent = '다크';
+          if (themeColorMeta) themeColorMeta.setAttribute('content', '#F5F6F4');
+        }
+      }
+
+      function toggleTheme() {
+        const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        applyTheme(next);
+        if (!writeStorage(KEY_THEME, next)) notifyStorageWriteError();
+      }
+
+      const savedTheme = readStorage(KEY_THEME, null);
+      const initialTheme = (savedTheme === 'dark' || savedTheme === 'light')
+        ? savedTheme
+        : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+
+      themeBtn.addEventListener('click', toggleTheme);
+
+      // --- 모바일 2-Pane 스위처 ---
+
+      const workbenchEl = document.getElementById('main-content');
+      const paneButtons = document.querySelectorAll('.pane-btn');
+      const mobileFocusJump = document.getElementById('mobile-focus-jump');
+      const mobileFocusCount = document.getElementById('mobile-focus-count');
+
+      function setMobileView(view, persist = true) {
+        const next = VALID_VIEWS.has(view) ? view : 'radar';
+        state.mobileView = next;
+        workbenchEl.setAttribute('data-mobile-view', next);
+        paneButtons.forEach((btn) => {
+          const active = btn.dataset.view === next;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-pressed', String(active));
+        });
+        if (persist) {
+          writeStorage(KEY_VIEW, next);
+          syncUrlState();
+        }
+        if (next === 'radar') {
+          scheduleSummaryOverflowCheck();
+        }
+      }
+
+      paneButtons.forEach((btn) => {
+        btn.addEventListener('click', () => setMobileView(btn.dataset.view, true));
+      });
+
+      mobileFocusJump.addEventListener('click', () => {
+        setMobileView('desk', true);
+        const firstFocus = document.querySelector('#focus-list .focus-input');
+        if (firstFocus) firstFocus.focus();
+      });
+
+      // --- 실시간 KST 시계, 인사말, 근무 필라멘트, 자정 롤오버 ---
+
+      const clockEl = document.getElementById('live-clock');
+      const dateEl = document.getElementById('live-date');
+      const greetingEl = document.getElementById('live-greeting');
+      const workdayBar = document.getElementById('workday-filament');
+      const workdayFill = document.getElementById('workday-filament-fill');
+
+      function updateClock() {
+        const k = getKstNow();
+
+        // 자정 KST 롤오버 감지 및 일별 스토리지 키 전환
+        if (k.dateKey !== currentDateKey) {
+          currentDateKey = k.dateKey;
+          state.focus = sanitizeFocus(readStorage(getFocusKey(currentDateKey), null));
+          state.todos = sanitizeTodos(readStorage(getTodosKey(currentDateKey), []));
+          dismissToast();
+          renderFocus();
+          renderTodos();
+          showToast(`날짜가 바뀌어 ${k.m}월 ${k.d}일 데일리 목록으로 전환했습니다.`);
+        }
+
+        clockEl.textContent = k.timeStr;
+        dateEl.textContent = `${k.m}월 ${k.d}일 (${k.dayName})`;
+
+        if (k.hh < 12) greetingEl.textContent = '좋은 아침입니다';
+        else if (k.hh < 18) greetingEl.textContent = '좋은 오후입니다';
+        else greetingEl.textContent = '좋은 저녁입니다';
+
+        // 09:00–18:00 KST 근무 리듬 진행률
+        const mins = k.hh * 60 + k.mm + k.ss / 60;
+        const ratio = Math.max(0, Math.min(1, (mins - 540) / 540));
+        const pct = Math.round(ratio * 100);
+        workdayFill.style.transform = `scaleX(${ratio.toFixed(4)})`;
+        workdayFill.classList.toggle('is-complete', ratio >= 1);
+        workdayBar.setAttribute('aria-valuenow', String(pct));
+        workdayBar.title = `근무 시간 진행률 ${pct}% (09:00–18:00 KST)`;
+      }
+
+      // --- 동기화 상태 배지 ---
+
+      const syncStatusEl = document.getElementById('sync-status');
+      const syncStatusTextEl = document.getElementById('sync-status-text');
+
+      function setSyncStatus(text, tone) {
+        syncStatusTextEl.textContent = text;
+        syncStatusEl.classList.remove('is-live', 'is-warn');
+        if (tone === 'live') syncStatusEl.classList.add('is-live');
+        if (tone === 'warn') syncStatusEl.classList.add('is-warn');
+      }
+
+      // --- 날씨 & 환율 렌더링 ---
+
+      function renderWeather() {
+        const w = dashboardData.weather;
+        const mainEl = document.getElementById('weather-main');
+        const subEl = document.getElementById('weather-sub');
+        if (!w) {
+          mainEl.textContent = '서울 날씨 없음';
+          subEl.textContent = '새로고침을 눌러 다시 확인하세요';
+          return;
+        }
+        mainEl.textContent = `${w.city} ${w.temp.toFixed(1)}° ${w.condition}`;
+        subEl.textContent = `체감 ${w.apparentTemp.toFixed(1)}°, ${w.tempMin.toFixed(0)}°/${w.tempMax.toFixed(0)}°, 습도 ${Math.round(w.humidity)}%`;
+      }
+
+      function computeNiceAxis(minV, maxV) {
+        const rawSpan = maxV - minV;
+        if (rawSpan < 0.01) {
+          const center = Math.round(minV);
+          return { yMin: center - 5, yMid: center, yMax: center + 5 };
+        }
+        const steps = [0.5, 1, 2, 5, 10, 20, 25, 50, 100, 200, 500];
+        let chosen = steps[steps.length - 1];
+        for (const s of steps) {
+          const lo = Math.floor(minV / s) * s;
+          const hi = Math.ceil(maxV / s) * s;
+          if ((hi - lo) / s <= 6 && (hi - lo) >= rawSpan) {
+            chosen = s;
+            break;
+          }
+        }
+        const yMin = Math.floor(minV / chosen) * chosen;
+        let yMax = Math.ceil(maxV / chosen) * chosen;
+        if (yMax <= yMin) yMax = yMin + chosen * 2;
+        const yMid = (yMin + yMax) / 2;
+        return { yMin, yMid, yMax };
+      }
+
+      function formatAxisTick(v) {
+        return Number.isInteger(v) ? intFormatter.format(v) : v.toFixed(1);
+      }
+
+      function renderFx() {
+        const fx = dashboardData.fx;
+        const heroRate = document.getElementById('fx-hero-rate');
+        const heroDelta = document.getElementById('fx-hero-delta');
+        const heroSub = document.getElementById('fx-hero-sub');
+        const periodDeltaEl = document.getElementById('fx-period-delta');
+        const asOfEl = document.getElementById('fx-asof');
+        const usdEl = document.getElementById('fx-usd');
+        const eurEl = document.getElementById('fx-eur');
+        const jpyEl = document.getElementById('fx-jpy');
+
+        if (!fx) {
+          heroRate.textContent = '--';
+          heroDelta.textContent = '--';
+          heroDelta.className = 'mono';
+          heroSub.textContent = '환율 데이터 없음';
+          periodDeltaEl.textContent = '--';
+          asOfEl.textContent = '기준일 --';
+          usdEl.textContent = '--';
+          eurEl.textContent = '--';
+          jpyEl.textContent = '--';
+          renderFxChart([]);
+          return;
+        }
+
+        const sign = fx.deltaPct > 0 ? '+' : '';
+        heroRate.textContent = `${formatKrw(fx.usdKrw)}원`;
+        heroDelta.textContent = `${sign}${fx.deltaPct.toFixed(2)}%`;
+        heroDelta.className = `mono ${fx.deltaPct <= 0 ? 'delta-down' : 'delta-up'}`;
+        heroSub.textContent = `전 영업일 대비 ${sign}${fx.deltaAbs.toFixed(2)}원`;
+
+        asOfEl.textContent = `기준 ${fx.asOfDate.slice(5)}`;
+        usdEl.textContent = `${formatKrw(fx.usdKrw)}원`;
+        eurEl.textContent = `${formatKrw(fx.eurKrw)}원`;
+        jpyEl.textContent = `${formatKrw(fx.jpy100Krw)}원`;
+
+        if (fx.series.length >= 2 && fx.series[0].usdKrw > 0) {
+          const first = fx.series[0].usdKrw;
+          const last = fx.series[fx.series.length - 1].usdKrw;
+          const pDelta = ((last - first) / first) * 100;
+          const pSign = pDelta > 0 ? '+' : '';
+          const deltaText = `${pSign}${pDelta.toFixed(2)}%`;
+          periodDeltaEl.textContent = deltaText;
+          periodDeltaEl.title = '최근 14영업일 변동률';
+          periodDeltaEl.setAttribute('aria-label', `최근 14영업일 변동률 ${deltaText}`);
+          periodDeltaEl.className = `desk-badge mono ${pDelta <= 0 ? 'delta-down' : 'delta-up'}`;
+        } else {
+          periodDeltaEl.textContent = '--';
+          periodDeltaEl.removeAttribute('title');
+          periodDeltaEl.removeAttribute('aria-label');
+          periodDeltaEl.className = 'desk-badge mono';
+        }
+
+        renderFxChart(fx.series);
+      }
+
+      function renderFxChart(series) {
+        const wrap = document.getElementById('fx-svg-wrap');
+        wrap.replaceChildren();
+        const hoverDateEl = document.getElementById('fx-hover-date');
+        const hoverRateEl = document.getElementById('fx-hover-rate');
+
+        const validSeries = Array.isArray(series)
+          ? series.filter((pt) => pt && typeof pt.date === 'string' && Number.isFinite(pt.usdKrw) && pt.usdKrw > 0)
+          : [];
+
+        if (validSeries.length < 2) {
+          hoverDateEl.textContent = '표시할 환율 데이터가 없습니다';
+          hoverRateEl.textContent = '-- 원';
+          return;
+        }
+
+        const W = 340;
+        const H = 148;
+        const padL = 46;
+        const padR = 10;
+        const padT = 14;
+        const padB = 24;
+        const plotW = W - padL - padR;
+        const plotH = H - padT - padB;
+
+        const values = validSeries.map((d) => d.usdKrw);
+        const minV = Math.min(...values);
+        const maxV = Math.max(...values);
+        const { yMin, yMid, yMax } = computeNiceAxis(minV, maxV);
+        const ySpan = yMax - yMin;
+
+        const pts = validSeries.map((pt, idx) => {
+          const x = padL + (idx / (validSeries.length - 1)) * plotW;
+          const y = padT + ((yMax - pt.usdKrw) / ySpan) * plotH;
+          return { x, y, date: pt.date, usdKrw: pt.usdKrw };
+        });
+
+        const ns = 'http://www.w3.org/2000/svg';
+        const chartBox = document.createElement('div');
+        chartBox.id = 'fx-chart-slider';
+        chartBox.className = 'fx-chart-box';
+        chartBox.setAttribute('role', 'slider');
+        chartBox.setAttribute('tabindex', '0');
+        chartBox.setAttribute('aria-label', '최근 14영업일 달러 대비 원화 환율 추이 탐색');
+        chartBox.setAttribute('aria-valuemin', '0');
+        chartBox.setAttribute('aria-valuemax', String(pts.length - 1));
+
+        const svg = document.createElementNS(ns, 'svg');
+        svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+        svg.setAttribute('class', 'fx-svg');
+        svg.setAttribute('aria-hidden', 'true');
+
+        // 영역 그라데이션 정의
+        const defs = document.createElementNS(ns, 'defs');
+        const grad = document.createElementNS(ns, 'linearGradient');
+        grad.setAttribute('id', 'fx-area-grad');
+        grad.setAttribute('x1', '0');
+        grad.setAttribute('y1', '0');
+        grad.setAttribute('x2', '0');
+        grad.setAttribute('y2', '1');
+        const stop1 = document.createElementNS(ns, 'stop');
+        stop1.setAttribute('offset', '0%');
+        stop1.setAttribute('stop-color', 'var(--signal)');
+        stop1.setAttribute('stop-opacity', '0.16');
+        const stop2 = document.createElementNS(ns, 'stop');
+        stop2.setAttribute('offset', '100%');
+        stop2.setAttribute('stop-color', 'var(--signal)');
+        stop2.setAttribute('stop-opacity', '0.01');
+        grad.append(stop1, stop2);
+        defs.appendChild(grad);
+        svg.appendChild(defs);
+
+        // 정확히 일치하는 3단 가로 그리드라인 & Y축 눈금
+        const ticks = [
+          { val: yMax, y: padT },
+          { val: yMid, y: padT + plotH / 2 },
+          { val: yMin, y: padT + plotH }
+        ];
+        ticks.forEach((t) => {
+          const line = document.createElementNS(ns, 'line');
+          line.setAttribute('x1', String(padL));
+          line.setAttribute('x2', String(W - padR));
+          line.setAttribute('y1', t.y.toFixed(1));
+          line.setAttribute('y2', t.y.toFixed(1));
+          line.setAttribute('stroke', 'var(--line)');
+          line.setAttribute('stroke-width', '1');
+          line.setAttribute('stroke-dasharray', '3 3');
+          svg.appendChild(line);
+
+          const lbl = document.createElementNS(ns, 'text');
+          lbl.setAttribute('x', String(padL - 6));
+          lbl.setAttribute('y', (t.y + 3.5).toFixed(1));
+          lbl.setAttribute('text-anchor', 'end');
+          lbl.setAttribute('fill', 'var(--ink-muted)');
+          lbl.setAttribute('font-size', '11');
+          lbl.setAttribute('font-family', 'var(--font-mono)');
+          lbl.textContent = formatAxisTick(t.val);
+          svg.appendChild(lbl);
+        });
+
+        // X축 시작·종료 날짜
+        const startTxt = document.createElementNS(ns, 'text');
+        startTxt.setAttribute('x', String(padL));
+        startTxt.setAttribute('y', String(H - 4));
+        startTxt.setAttribute('fill', 'var(--ink-muted)');
+        startTxt.setAttribute('font-size', '11');
+        startTxt.setAttribute('font-family', 'var(--font-mono)');
+        startTxt.textContent = pts[0].date.slice(5);
+        svg.appendChild(startTxt);
+
+        const endTxt = document.createElementNS(ns, 'text');
+        endTxt.setAttribute('x', String(W - padR));
+        endTxt.setAttribute('y', String(H - 4));
+        endTxt.setAttribute('text-anchor', 'end');
+        endTxt.setAttribute('fill', 'var(--ink-muted)');
+        endTxt.setAttribute('font-size', '11');
+        endTxt.setAttribute('font-family', 'var(--font-mono)');
+        endTxt.textContent = pts[pts.length - 1].date.slice(5);
+        svg.appendChild(endTxt);
+
+        // 면적 채우기
+        const lineD = pts.map((p, i) => `${i === 0 ? 'M' : 'L'}${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+        const areaD = `${lineD} L${pts[pts.length - 1].x.toFixed(1)},${(padT + plotH).toFixed(1)} L${pts[0].x.toFixed(1)},${(padT + plotH).toFixed(1)} Z`;
+        const areaPath = document.createElementNS(ns, 'path');
+        areaPath.setAttribute('d', areaD);
+        areaPath.setAttribute('fill', 'url(#fx-area-grad)');
+        svg.appendChild(areaPath);
+
+        // 추이 선
+        const path = document.createElementNS(ns, 'path');
+        path.setAttribute('d', lineD);
+        path.setAttribute('fill', 'none');
+        path.setAttribute('stroke', 'var(--signal)');
+        path.setAttribute('stroke-width', '2.1');
+        path.setAttribute('stroke-linecap', 'round');
+        path.setAttribute('stroke-linejoin', 'round');
+        svg.appendChild(path);
+
+        // 수직 크로스헤어
+        const crosshair = document.createElementNS(ns, 'line');
+        crosshair.setAttribute('y1', String(padT));
+        crosshair.setAttribute('y2', String(padT + plotH));
+        crosshair.setAttribute('stroke', 'var(--signal)');
+        crosshair.setAttribute('stroke-opacity', '0.45');
+        crosshair.setAttribute('stroke-width', '1');
+        crosshair.setAttribute('stroke-dasharray', '3 3');
+        svg.appendChild(crosshair);
+
+        // 활성 포인트 (후광 + 중심점)
+        const haloDot = document.createElementNS(ns, 'circle');
+        haloDot.setAttribute('r', '7');
+        haloDot.setAttribute('fill', 'var(--signal)');
+        haloDot.setAttribute('fill-opacity', '0.18');
+        svg.appendChild(haloDot);
+
+        const activeDot = document.createElementNS(ns, 'circle');
+        activeDot.setAttribute('r', '3.8');
+        activeDot.setAttribute('fill', 'var(--signal)');
+        activeDot.setAttribute('stroke', 'var(--surface)');
+        activeDot.setAttribute('stroke-width', '1.8');
+        svg.appendChild(activeDot);
+
+        let activeIdx = pts.length - 1;
+
+        function setActiveIndex(idx) {
+          const clamped = Math.max(0, Math.min(pts.length - 1, idx));
+          activeIdx = clamped;
+          const p = pts[clamped];
+          const px = p.x.toFixed(1);
+          const py = p.y.toFixed(1);
+          crosshair.setAttribute('x1', px);
+          crosshair.setAttribute('x2', px);
+          haloDot.setAttribute('cx', px);
+          haloDot.setAttribute('cy', py);
+          activeDot.setAttribute('cx', px);
+          activeDot.setAttribute('cy', py);
+          hoverDateEl.textContent = clamped === pts.length - 1 ? `${p.date} (최근)` : p.date;
+          hoverRateEl.textContent = `${formatKrw(p.usdKrw)} 원`;
+          chartBox.setAttribute('aria-valuenow', String(clamped));
+          chartBox.setAttribute('aria-valuetext', `${p.date} ${formatKrw(p.usdKrw)}원`);
+        }
+
+        function indexFromClientX(clientX) {
+          const rect = svg.getBoundingClientRect();
+          if (rect.width <= 0) return activeIdx;
+          const svgX = ((clientX - rect.left) / rect.width) * W;
+          const ratio = (svgX - padL) / plotW;
+          return Math.round(ratio * (pts.length - 1));
+        }
+
+        let isScrubbing = false;
+
+        chartBox.addEventListener('pointerdown', (e) => {
+          isScrubbing = true;
+          chartBox.classList.add('is-scrubbing');
+          if (e.pointerType !== 'mouse' && typeof chartBox.setPointerCapture === 'function') {
+            try { chartBox.setPointerCapture(e.pointerId); } catch {}
+          }
+          setActiveIndex(indexFromClientX(e.clientX));
+        });
+
+        chartBox.addEventListener('pointermove', (e) => {
+          if (e.pointerType === 'mouse' || isScrubbing) {
+            setActiveIndex(indexFromClientX(e.clientX));
+          }
+        });
+
+        const endScrub = () => {
+          isScrubbing = false;
+          chartBox.classList.remove('is-scrubbing');
+        };
+        chartBox.addEventListener('pointerup', endScrub);
+        chartBox.addEventListener('pointercancel', endScrub);
+
+        chartBox.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowLeft') {
+            e.preventDefault();
+            setActiveIndex(activeIdx - 1);
+          } else if (e.key === 'ArrowRight') {
+            e.preventDefault();
+            setActiveIndex(activeIdx + 1);
+          } else if (e.key === 'Home') {
+            e.preventDefault();
+            setActiveIndex(0);
+          } else if (e.key === 'End') {
+            e.preventDefault();
+            setActiveIndex(pts.length - 1);
+          }
+        });
+
+        setActiveIndex(pts.length - 1);
+        chartBox.appendChild(svg);
+        wrap.appendChild(chartBox);
+      }
+
+      // --- 오늘의 핵심 목표 (인플레이스 업데이트로 포커스 유지) ---
+
+      const focusListEl = document.getElementById('focus-list');
+      const focusProgressText = document.getElementById('focus-progress-text');
+      const focusProgressFill = document.getElementById('focus-progress-fill');
+
+      function updateFocusProgress() {
+        const doneCount = state.focus.filter((item) => item.done).length;
+        const allDone = doneCount === 3;
+        focusProgressText.textContent = `${doneCount}/3 완료`;
+        focusProgressText.classList.toggle('is-done', allDone);
+        focusProgressFill.style.transform = `scaleX(${(doneCount / 3).toFixed(4)})`;
+        focusProgressFill.classList.toggle('is-complete', allDone);
+        mobileFocusCount.textContent = `${doneCount}/3`;
+        mobileFocusJump.classList.toggle('is-done', allDone);
+      }
+
+      function renderFocus(options = {}) {
+        const activeId = options.preserveFocus && document.activeElement ? document.activeElement.id : null;
+        focusListEl.replaceChildren();
+
+        state.focus.forEach((item, idx) => {
+          const li = document.createElement('li');
+          li.className = `focus-row${item.done ? ' is-done' : ''}`;
+
+          const rank = document.createElement('span');
+          rank.className = 'focus-rank';
+          rank.textContent = String(idx + 1);
+
+          const chk = document.createElement('input');
+          chk.type = 'checkbox';
+          chk.id = `focus-chk-${idx}`;
+          chk.name = `focus-done-${idx + 1}`;
+          chk.className = 'custom-check';
+          chk.checked = Boolean(item.done);
+          chk.setAttribute('aria-label', `핵심 목표 ${idx + 1} 완료 표시`);
+          chk.addEventListener('change', () => {
+            state.focus[idx].done = chk.checked;
+            li.classList.toggle('is-done', chk.checked);
+            updateFocusProgress();
+            if (!writeStorage(getFocusKey(currentDateKey), state.focus)) {
+              notifyStorageWriteError();
+            }
+          });
+
+          const inp = document.createElement('input');
+          inp.type = 'text';
+          inp.id = `focus-input-${idx}`;
+          inp.name = `focus-${idx + 1}`;
+          inp.className = 'focus-input';
+          inp.value = item.text || '';
+          inp.autocomplete = 'off';
+          inp.placeholder = FOCUS_PLACEHOLDERS[idx];
+          inp.setAttribute('aria-label', `핵심 목표 ${idx + 1}`);
+          inp.addEventListener('input', () => {
+            state.focus[idx].text = inp.value;
+            if (!writeStorage(getFocusKey(currentDateKey), state.focus)) {
+              notifyStorageWriteError();
+            }
+          });
+
+          li.append(rank, chk, inp);
+          focusListEl.appendChild(li);
+        });
+
+        updateFocusProgress();
+        if (activeId) {
+          const restore = document.getElementById(activeId);
+          if (restore && typeof restore.focus === 'function') restore.focus();
+        }
+      }
+
+      // --- 데일리 체크리스트 (미완료 우선 정렬 + 5초 Undo + 포커스 복원) ---
+
+      const todoForm = document.getElementById('todo-form');
+      const todoInput = document.getElementById('todo-input');
+      const todoListEl = document.getElementById('todo-list');
+      const todoEmptyEl = document.getElementById('todo-empty');
+      const todoCountBadge = document.getElementById('todo-count-badge');
+      const clearDoneBtn = document.getElementById('clear-done-btn');
+
+      function getOrderedTodos() {
+        const active = [];
+        const completed = [];
+        for (const t of state.todos) {
+          if (t.done) completed.push(t);
+          else active.push(t);
+        }
+        return [...active, ...completed];
+      }
+
+      function renderTodos(options = {}) {
+        const focusTargetId = options.focusId || (options.preserveFocus && document.activeElement ? document.activeElement.id : null);
+        todoListEl.replaceChildren();
+
+        const ordered = getOrderedTodos();
+        const doneCount = ordered.filter((t) => t.done).length;
+        todoCountBadge.textContent = `${doneCount}/${ordered.length}`;
+        todoCountBadge.classList.toggle('is-done', ordered.length > 0 && doneCount === ordered.length);
+        clearDoneBtn.disabled = doneCount === 0;
+        todoEmptyEl.hidden = ordered.length > 0;
+
+        ordered.forEach((todo, orderIdx) => {
+          const li = document.createElement('li');
+          li.className = `todo-row${todo.done ? ' is-done' : ''}`;
+
+          const chkId = safeDomId('todo-chk', todo.id);
+          const delId = safeDomId('todo-del', todo.id);
+
+          const chk = document.createElement('input');
+          chk.type = 'checkbox';
+          chk.id = chkId;
+          chk.name = chkId;
+          chk.className = 'custom-check';
+          chk.checked = Boolean(todo.done);
+          chk.addEventListener('change', () => {
+            const target = state.todos.find((t) => t.id === todo.id);
+            if (!target) return;
+            target.done = chk.checked;
+            if (!writeStorage(getTodosKey(currentDateKey), state.todos)) {
+              notifyStorageWriteError();
+            }
+            renderTodos({ focusId: chkId });
+          });
+
+          const lbl = document.createElement('label');
+          lbl.htmlFor = chkId;
+          lbl.className = 'todo-label';
+          lbl.textContent = todo.text;
+
+          const del = document.createElement('button');
+          del.type = 'button';
+          del.id = delId;
+          del.className = 'todo-del';
+          del.textContent = '삭제';
+          del.setAttribute('aria-label', `${todo.text} 삭제`);
+          del.addEventListener('click', () => {
+            const snapshot = state.todos.map((t) => ({ ...t }));
+            const nextNeighbor = ordered[orderIdx + 1] || ordered[orderIdx - 1] || null;
+            const nextFocusId = nextNeighbor ? safeDomId('todo-del', nextNeighbor.id) : 'todo-input';
+            state.todos = state.todos.filter((t) => t.id !== todo.id);
+            if (!writeStorage(getTodosKey(currentDateKey), state.todos)) {
+              notifyStorageWriteError();
+            }
+            renderTodos({ focusId: nextFocusId });
+            showToast('할 일을 삭제했습니다.', {
+              undoLabel: '실행 취소',
+              durationMs: 5000,
+              onUndo: () => {
+                state.todos = snapshot;
+                if (!writeStorage(getTodosKey(currentDateKey), state.todos)) {
+                  notifyStorageWriteError();
+                }
+                renderTodos({ focusId: chkId });
+                showToast('삭제한 할 일을 복구했습니다.');
+              }
+            });
+          });
+
+          li.append(chk, lbl, del);
+          todoListEl.appendChild(li);
+        });
+
+        if (focusTargetId) {
+          const el = document.getElementById(focusTargetId);
+          if (el && typeof el.focus === 'function') el.focus();
+        }
+      }
+
+      todoForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const text = todoInput.value.trim();
+        if (!text) return;
+        state.todos.unshift({ id: makeId('todo'), text, done: false });
+        todoInput.value = '';
+        if (!writeStorage(getTodosKey(currentDateKey), state.todos)) {
+          notifyStorageWriteError();
+        }
+        renderTodos({ focusId: 'todo-input' });
+      });
+
+      clearDoneBtn.addEventListener('click', () => {
+        const doneCount = state.todos.filter((t) => t.done).length;
+        if (doneCount === 0) return;
+        const snapshot = state.todos.map((t) => ({ ...t }));
+        state.todos = state.todos.filter((t) => !t.done);
+        if (!writeStorage(getTodosKey(currentDateKey), state.todos)) {
+          notifyStorageWriteError();
+        }
+        renderTodos({ focusId: 'todo-input' });
+        showToast(`완료 항목 ${doneCount}건을 정리했습니다.`, {
+          undoLabel: '실행 취소',
+          durationMs: 5000,
+          onUndo: () => {
+            state.todos = snapshot;
+            if (!writeStorage(getTodosKey(currentDateKey), state.todos)) {
+              notifyStorageWriteError();
+            }
+            renderTodos({ focusId: 'clear-done-btn' });
+            showToast('정리한 완료 항목을 복구했습니다.');
+          }
+        });
+      });
+
+      // --- 빠른 메모 (자동 높이 조절 + 정직한 저장 피드백 + 강화된 복사) ---
+
+      const memoArea = document.getElementById('memo-area');
+      const memoCount = document.getElementById('memo-count');
+      const memoStatus = document.getElementById('memo-status');
+      const copyMemoBtn = document.getElementById('copy-memo-btn');
+      let copyMemoTimer = null;
+
+      function autoGrowMemo() {
+        memoArea.style.height = 'auto';
+        const nextH = Math.min(360, Math.max(96, memoArea.scrollHeight));
+        memoArea.style.height = `${nextH}px`;
+      }
+
+      function updateMemoUi(savedOk, savedTimeStr) {
+        const len = memoArea.value.length;
+        const hasContent = memoArea.value.trim().length > 0;
+        copyMemoBtn.disabled = !hasContent;
+
+        if (savedOk === false) {
+          memoCount.textContent = `${len}자 · 미저장`;
+          memoStatus.textContent = '저장 실패 (저장 공간 확인)';
+          memoStatus.classList.add('is-error');
+        } else {
+          memoCount.textContent = `${len}자`;
+          memoStatus.classList.remove('is-error');
+          if (savedTimeStr) {
+            memoStatus.textContent = `${savedTimeStr} 저장됨`;
+          } else {
+            memoStatus.textContent = hasContent ? '브라우저 저장됨' : '자동 저장';
+          }
+        }
+      }
+
+      memoArea.addEventListener('input', () => {
+        state.memo = memoArea.value;
+        autoGrowMemo();
+        const ok = writeStorage(KEY_MEMO, state.memo);
+        if (ok) {
+          updateMemoUi(true, getKstNow().hmStr);
+        } else {
+          updateMemoUi(false, null);
+          notifyStorageWriteError();
+        }
+      });
+
+      copyMemoBtn.addEventListener('click', async () => {
+        const text = memoArea.value;
+        if (!text.trim()) return;
+        const ok = await copyTextToClipboard(text);
+        if (copyMemoTimer) clearTimeout(copyMemoTimer);
+        if (ok) {
+          copyMemoBtn.textContent = '복사됨';
+          showToast('빠른 메모를 클립보드에 복사했습니다.');
+        } else {
+          copyMemoBtn.textContent = '복사 실패';
+          showToast('클립보드 복사에 실패했습니다. 직접 선택해 복사해 주세요.');
+        }
+        copyMemoTimer = setTimeout(() => {
+          copyMemoBtn.textContent = '복사';
+          copyMemoTimer = null;
+        }, 1600);
+      });
+
+      function appendToMemo(title, url) {
+        const safeUrl = safeHttpUrl(url);
+        const line = safeUrl ? `- [${title}](${safeUrl})` : `- ${title}`;
+        const existing = memoArea.value;
+        const prefix = existing.length === 0 ? '' : (existing.endsWith('\n') ? '' : '\n');
+        state.memo = `${existing}${prefix}${line}`;
+        memoArea.value = state.memo;
+        autoGrowMemo();
+        const ok = writeStorage(KEY_MEMO, state.memo);
+        if (ok) {
+          updateMemoUi(true, getKstNow().hmStr);
+          showToast('빠른 메모에 항목을 추가했습니다.');
+        } else {
+          updateMemoUi(false, null);
+          notifyStorageWriteError();
+        }
+      }
+
+      // --- 오늘 브리핑 마크다운 복사 ---
+
+      const copyBriefingBtn = document.getElementById('copy-briefing-btn');
+      let copyBriefingTimer = null;
+
+      function buildBriefingMarkdown() {
+        const k = getKstNow();
+        const lines = [`# 데일리 브리핑 (${k.dateKey} ${k.dayName}요일)`, ''];
+
+        lines.push('## 현황');
+        if (dashboardData.weather) {
+          const w = dashboardData.weather;
+          lines.push(`- **서울 날씨**: ${w.temp.toFixed(1)}°C ${w.condition} (체감 ${w.apparentTemp.toFixed(1)}°C, 최저 ${w.tempMin.toFixed(0)}° / 최고 ${w.tempMax.toFixed(0)}°, 습도 ${Math.round(w.humidity)}%)`);
+        } else {
+          lines.push('- **서울 날씨**: 데이터 없음');
+        }
+        if (dashboardData.fx) {
+          const fx = dashboardData.fx;
+          const sign = fx.deltaPct > 0 ? '+' : '';
+          lines.push(`- **환율 (${fx.asOfDate})**: USD ${formatKrw(fx.usdKrw)}원 (${sign}${fx.deltaPct.toFixed(2)}%) · EUR ${formatKrw(fx.eurKrw)}원 · 100 JPY ${formatKrw(fx.jpy100Krw)}원`);
+        } else {
+          lines.push('- **환율**: 데이터 없음');
+        }
+
+        const doneFocus = state.focus.filter((f) => f.done).length;
+        lines.push('', `## 오늘의 핵심 목표 (${doneFocus}/3)`);
+        const filledFocus = state.focus.filter((f) => f.text.trim().length > 0);
+        if (filledFocus.length > 0) {
+          filledFocus.forEach((f) => {
+            lines.push(`- [${f.done ? 'x' : ' '}] ${f.text.trim()}`);
+          });
+        } else {
+          lines.push('- 작성된 핵심 목표 없음');
+        }
+
+        const bmTotal = state.bookmarks.papers.length + state.bookmarks.stories.length;
+        lines.push('', `## 북마크 (${bmTotal})`);
+        if (bmTotal === 0) {
+          lines.push('- 저장한 항목 없음');
+        } else {
+          state.bookmarks.papers.forEach((p) => {
+            const u = safeHttpUrl(p.url);
+            lines.push(u ? `- [논문] [${p.title}](${u}) (▲${p.upvotes})` : `- [논문] ${p.title} (▲${p.upvotes})`);
+          });
+          state.bookmarks.stories.forEach((s) => {
+            const u = safeHttpUrl(s.url);
+            lines.push(u ? `- [테크] [${s.title}](${u}) (${s.score}점)` : `- [테크] ${s.title} (${s.score}점)`);
+          });
+        }
+
+        return lines.join('\n');
+      }
+
+      copyBriefingBtn.addEventListener('click', async () => {
+        const md = buildBriefingMarkdown();
+        const ok = await copyTextToClipboard(md);
+        if (copyBriefingTimer) clearTimeout(copyBriefingTimer);
+        if (ok) {
+          copyBriefingBtn.textContent = '복사됨';
+          showToast('오늘 브리핑을 마크다운으로 복사했습니다.');
+        } else {
+          copyBriefingBtn.textContent = '복사 실패';
+          showToast('브리핑 복사에 실패했습니다.');
+        }
+        copyBriefingTimer = setTimeout(() => {
+          copyBriefingBtn.textContent = '브리핑 복사';
+          copyBriefingTimer = null;
+        }, 1600);
+      });
+
+      // --- 북마크 및 레이더 ---
+
+      const tabButtons = Array.from(document.querySelectorAll('.tab-btn'));
+      const tabPanel = document.getElementById('radar-tabpanel');
+      const tabBookmarksBtn = document.getElementById('tab-bookmarks');
+      const searchInput = document.getElementById('radar-search');
+      const sortBtn = document.getElementById('sort-btn');
+      const activeFilterBar = document.getElementById('active-filter-bar');
+      const activeKeywordLabel = document.getElementById('active-keyword-label');
+      const clearKeywordBtn = document.getElementById('clear-keyword-btn');
+
+      function updateTabUi() {
+        tabButtons.forEach((btn) => {
+          const active = btn.dataset.tab === state.tab;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-selected', String(active));
+          btn.setAttribute('tabindex', active ? '0' : '-1');
+        });
+        tabPanel.setAttribute('aria-labelledby', `tab-${state.tab}`);
+      }
+
+      function updateSortUi() {
+        const isPop = state.sort === 'popular';
+        sortBtn.textContent = isPop ? '인기순' : '기본순';
+        sortBtn.classList.toggle('is-active', isPop);
+        sortBtn.setAttribute('aria-pressed', String(isPop));
+        sortBtn.setAttribute('aria-label', isPop ? '현재 인기순 정렬, 클릭 시 기본순 전환' : '현재 기본순 정렬, 클릭 시 인기순 전환');
+      }
+
+      function setActiveTab(tab, options = {}) {
+        if (!VALID_TABS.has(tab)) return;
+        state.tab = tab;
+        updateTabUi();
+        syncUrlState();
+        renderRadar();
+        if (options.focusTab) {
+          const activeBtn = tabButtons.find((b) => b.dataset.tab === tab);
+          if (activeBtn) activeBtn.focus();
+        }
+      }
+
+      function toggleSort(announce = false) {
+        state.sort = state.sort === 'popular' ? 'default' : 'popular';
+        updateSortUi();
+        syncUrlState();
+        renderRadar();
+        if (announce) {
+          showToast(state.sort === 'popular' ? '인기순으로 정렬했습니다.' : '기본순으로 정렬했습니다.');
+        }
+      }
+
+      tabButtons.forEach((btn, idx) => {
+        btn.addEventListener('click', () => setActiveTab(btn.dataset.tab));
+        btn.addEventListener('keydown', (e) => {
+          let targetIdx = null;
+          if (e.key === 'ArrowRight') targetIdx = (idx + 1) % tabButtons.length;
+          else if (e.key === 'ArrowLeft') targetIdx = (idx - 1 + tabButtons.length) % tabButtons.length;
+          else if (e.key === 'Home') targetIdx = 0;
+          else if (e.key === 'End') targetIdx = tabButtons.length - 1;
+          if (targetIdx !== null) {
+            e.preventDefault();
+            setActiveTab(tabButtons[targetIdx].dataset.tab, { focusTab: true });
+          }
+        });
+      });
+
+      sortBtn.addEventListener('click', () => toggleSort(false));
+
+      searchInput.addEventListener('input', () => {
+        state.search = searchInput.value.trim();
+        syncUrlState();
+        renderRadar();
+      });
+
+      clearKeywordBtn.addEventListener('click', () => {
+        state.keyword = '';
+        syncUrlState();
+        renderRadar();
+        searchInput.focus();
+      });
+
+      function isPaperSaved(id) {
+        return state.bookmarks.papers.some((p) => p.id === id);
+      }
+
+      function isStorySaved(id) {
+        return state.bookmarks.stories.some((s) => s.id === id);
+      }
+
+      function updateBookmarkTabCount() {
+        const total = state.bookmarks.papers.length + state.bookmarks.stories.length;
+        tabBookmarksBtn.textContent = `북마크 (${total})`;
+      }
+
+      function togglePaperBookmark(paper, btnEl) {
+        const wasSaved = isPaperSaved(paper.id);
+        if (wasSaved) {
+          state.bookmarks.papers = state.bookmarks.papers.filter((p) => p.id !== paper.id);
+        } else {
+          state.bookmarks.papers.unshift(paper);
+        }
+        const ok = writeStorage(KEY_BOOKMARKS, state.bookmarks);
+        updateBookmarkTabCount();
+        if (!ok) {
+          notifyStorageWriteError();
+        } else {
+          showToast(wasSaved ? '북마크에서 제거했습니다.' : '북마크에 저장했습니다.');
+        }
+
+        if (state.tab === 'bookmarks') {
+          renderRadar({ restoreBookmarkFocus: true });
+        } else if (btnEl) {
+          const nowSaved = !wasSaved;
+          btnEl.classList.toggle('is-saved', nowSaved);
+          btnEl.textContent = nowSaved ? '저장됨' : '저장';
+          btnEl.setAttribute('aria-pressed', String(nowSaved));
+          btnEl.setAttribute('aria-label', `${paper.title} ${nowSaved ? '북마크 해제' : '북마크 저장'}`);
+        }
+      }
+
+      function toggleStoryBookmark(story, btnEl) {
+        const wasSaved = isStorySaved(story.id);
+        if (wasSaved) {
+          state.bookmarks.stories = state.bookmarks.stories.filter((s) => s.id !== story.id);
+        } else {
+          state.bookmarks.stories.unshift(story);
+        }
+        const ok = writeStorage(KEY_BOOKMARKS, state.bookmarks);
+        updateBookmarkTabCount();
+        if (!ok) {
+          notifyStorageWriteError();
+        } else {
+          showToast(wasSaved ? '북마크에서 제거했습니다.' : '북마크에 저장했습니다.');
+        }
+
+        if (state.tab === 'bookmarks') {
+          renderRadar({ restoreBookmarkFocus: true });
+        } else if (btnEl) {
+          const nowSaved = !wasSaved;
+          btnEl.classList.toggle('is-saved', nowSaved);
+          btnEl.textContent = nowSaved ? '저장됨' : '저장';
+          btnEl.setAttribute('aria-pressed', String(nowSaved));
+          btnEl.setAttribute('aria-label', `${story.title} ${nowSaved ? '북마크 해제' : '북마크 저장'}`);
+        }
+      }
+
+      function matchesQuery(textParts) {
+        const q = state.search.toLowerCase();
+        const kw = state.keyword.toLowerCase();
+        const joined = textParts.join(' ').toLowerCase();
+        if (q && !joined.includes(q)) return false;
+        if (kw && !joined.includes(kw)) return false;
+        return true;
+      }
+
+      function computeHotThreshold(numbers) {
+        const positives = numbers.filter((n) => Number.isFinite(n) && n > 0).sort((a, b) => a - b);
+        if (positives.length === 0) return Infinity;
+        const idx = Math.floor(positives.length * 0.75);
+        return positives[Math.min(positives.length - 1, idx)];
+      }
+
+      function createExternalOrTextNode(tagClass, text, rawUrl, extraAttrs = {}) {
+        const validUrl = safeHttpUrl(rawUrl);
+        if (validUrl) {
+          const a = document.createElement('a');
+          a.className = tagClass;
+          a.href = validUrl;
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+          a.textContent = text;
+          Object.entries(extraAttrs).forEach(([k, v]) => a.setAttribute(k, v));
+          return a;
+        }
+        const span = document.createElement('span');
+        span.className = tagClass === 'feed-title-link' ? 'feed-title-text' : tagClass;
+        span.textContent = text;
+        Object.entries(extraAttrs).forEach(([k, v]) => span.setAttribute(k, v));
+        return span;
+      }
+
+      // 요약 2줄 실제 넘침 여부 일괄 측정 (배치 읽기 → 배치 쓰기)
+      let overflowRafId = null;
+
+      function scheduleSummaryOverflowCheck() {
+        if (overflowRafId !== null) cancelAnimationFrame(overflowRafId);
+        overflowRafId = requestAnimationFrame(() => {
+          overflowRafId = null;
+          const entries = [];
+          const summaries = tabPanel.querySelectorAll('.paper-summary[data-paper-id]');
+          summaries.forEach((pEl) => {
+            const id = pEl.dataset.paperId;
+            const btn = pEl.nextElementSibling;
+            if (!btn || !btn.classList.contains('summary-toggle')) return;
+            const isExpanded = state.expandedPapers.has(id);
+            const overflows = isExpanded || (pEl.scrollHeight > pEl.clientHeight + 2);
+            entries.push({ btn, show: overflows });
+          });
+          entries.forEach(({ btn, show }) => {
+            btn.hidden = !show;
+          });
+        });
+      }
+
+      let resizeTimer = null;
+      window.addEventListener('resize', () => {
+        if (resizeTimer) clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => {
+          scheduleSummaryOverflowCheck();
+        }, 180);
+      });
+
+      function createPaperRow(paper, hotThreshold) {
+        const li = document.createElement('li');
+        li.className = 'feed-row';
+
+        const isHot = paper.upvotes > 0 && paper.upvotes >= hotThreshold;
+        const scoreEl = document.createElement('span');
+        scoreEl.className = `signal-score${isHot ? ' is-hot' : ''}`;
+        scoreEl.textContent = `▲${paper.upvotes}`;
+        scoreEl.setAttribute('aria-label', `추천 ${paper.upvotes}회`);
+
+        const main = document.createElement('div');
+        main.className = 'feed-main';
+
+        const top = document.createElement('div');
+        top.className = 'feed-row-top';
+
+        const titleNode = createExternalOrTextNode('feed-title-link', paper.title, paper.url);
+
+        const actions = document.createElement('div');
+        actions.className = 'feed-actions';
+
+        const memoBtn = document.createElement('button');
+        memoBtn.type = 'button';
+        memoBtn.className = 'row-action-btn';
+        memoBtn.textContent = '+메모';
+        memoBtn.setAttribute('aria-label', `${paper.title} 빠른 메모에 추가`);
+        memoBtn.addEventListener('click', () => appendToMemo(paper.title, paper.url));
+
+        const saved = isPaperSaved(paper.id);
+        const saveBtn = document.createElement('button');
+        saveBtn.type = 'button';
+        saveBtn.className = `row-action-btn${saved ? ' is-saved' : ''}`;
+        saveBtn.textContent = saved ? '저장됨' : '저장';
+        saveBtn.setAttribute('aria-pressed', String(saved));
+        saveBtn.setAttribute('aria-label', `${paper.title} ${saved ? '북마크 해제' : '북마크 저장'}`);
+        saveBtn.addEventListener('click', () => togglePaperBookmark(paper, saveBtn));
+
+        actions.append(memoBtn, saveBtn);
+        top.append(titleNode, actions);
+        main.appendChild(top);
+
+        if (paper.summary) {
+          const isExpanded = state.expandedPapers.has(paper.id);
+          const summaryId = safeDomId('paper-summary', paper.id);
+          const summaryEl = document.createElement('p');
+          summaryEl.id = summaryId;
+          summaryEl.dataset.paperId = paper.id;
+          summaryEl.className = `paper-summary${isExpanded ? '' : ' is-clamped'}`;
+          summaryEl.textContent = paper.summary;
+          main.appendChild(summaryEl);
+
+          const toggleBtn = document.createElement('button');
+          toggleBtn.type = 'button';
+          toggleBtn.className = 'summary-toggle';
+          toggleBtn.hidden = !isExpanded;
+          toggleBtn.setAttribute('aria-expanded', String(isExpanded));
+          toggleBtn.setAttribute('aria-controls', summaryId);
+          toggleBtn.textContent = isExpanded ? '접기' : '요약 펼치기';
+          toggleBtn.addEventListener('click', () => {
+            const nextExpanded = !state.expandedPapers.has(paper.id);
+            if (nextExpanded) state.expandedPapers.add(paper.id);
+            else state.expandedPapers.delete(paper.id);
+            summaryEl.classList.toggle('is-clamped', !nextExpanded);
+            toggleBtn.setAttribute('aria-expanded', String(nextExpanded));
+            toggleBtn.textContent = nextExpanded ? '접기' : '요약 펼치기';
+          });
+          main.appendChild(toggleBtn);
+        }
+
+        const meta = document.createElement('div');
+        meta.className = 'feed-meta';
+
+        const arxivNode = createExternalOrTextNode('meta-link mono', `arXiv:${paper.id}`, paper.arxivUrl, { translate: 'no' });
+        meta.appendChild(arxivNode);
+
+        if (paper.publishedAt && paper.publishedAt.length >= 10) {
+          const pubSpan = document.createElement('span');
+          pubSpan.className = 'mono';
+          pubSpan.textContent = paper.publishedAt.slice(5, 10);
+          meta.appendChild(pubSpan);
+        }
+
+        if (paper.keywords.length > 0) {
+          const chipGroup = document.createElement('div');
+          chipGroup.className = `chip-group${state.expandedChipRows.has(paper.id) ? ' is-expanded' : ''}`;
+
+          paper.keywords.forEach((kw, kwIdx) => {
+            const active = state.keyword.toLowerCase() === kw.toLowerCase();
+            const chipId = safeDomId('kw-chip', `${paper.id}-${kwIdx}`);
+            const chipBtn = document.createElement('button');
+            chipBtn.type = 'button';
+            chipBtn.id = chipId;
+            chipBtn.className = `keyword-chip${active ? ' is-active' : ''}${kwIdx >= 3 ? ' is-mobile-overflow' : ''}`;
+            chipBtn.setAttribute('aria-pressed', String(active));
+            chipBtn.setAttribute('translate', 'no');
+
+            const pill = document.createElement('span');
+            pill.className = 'chip-pill';
+            pill.textContent = kw;
+            chipBtn.appendChild(pill);
+
+            chipBtn.addEventListener('click', () => {
+              state.keyword = active ? '' : kw;
+              syncUrlState();
+              renderRadar();
+              if (state.keyword) {
+                clearKeywordBtn.focus();
+              } else {
+                const restored = document.getElementById(chipId);
+                if (restored && typeof restored.focus === 'function') restored.focus();
+                else searchInput.focus();
+              }
+            });
+            chipGroup.appendChild(chipBtn);
+          });
+
+          if (paper.keywords.length > 3) {
+            const extraCount = paper.keywords.length - 3;
+            const moreBtn = document.createElement('button');
+            moreBtn.type = 'button';
+            moreBtn.className = 'chip-more-btn';
+            moreBtn.setAttribute('aria-label', `키워드 ${extraCount}개 더 보기`);
+            const morePill = document.createElement('span');
+            morePill.className = 'chip-pill mono';
+            morePill.textContent = `+${extraCount}`;
+            moreBtn.appendChild(morePill);
+            moreBtn.addEventListener('click', () => {
+              state.expandedChipRows.add(paper.id);
+              chipGroup.classList.add('is-expanded');
+              const firstRevealed = chipGroup.querySelector('.keyword-chip.is-mobile-overflow');
+              if (firstRevealed && typeof firstRevealed.focus === 'function') {
+                firstRevealed.focus();
+              }
+            });
+            chipGroup.appendChild(moreBtn);
+          }
+
+          meta.appendChild(chipGroup);
+        }
+
+        main.appendChild(meta);
+        li.append(scoreEl, main);
+        return li;
+      }
+
+      function createStoryRow(story, hotThreshold) {
+        const li = document.createElement('li');
+        li.className = 'feed-row';
+
+        const isHot = story.score > 0 && story.score >= hotThreshold;
+        const scoreEl = document.createElement('span');
+        scoreEl.className = `signal-score${isHot ? ' is-hot' : ''}`;
+        scoreEl.textContent = String(story.score);
+        scoreEl.setAttribute('aria-label', `추천 점수 ${story.score}점`);
+
+        const main = document.createElement('div');
+        main.className = 'feed-main';
+
+        const top = document.createElement('div');
+        top.className = 'feed-row-top';
+
+        const titleNode = createExternalOrTextNode('feed-title-link', story.title, story.url);
+
+        const actions = document.createElement('div');
+        actions.className = 'feed-actions';
+
+        const badge = document.createElement('span');
+        badge.className = `tag-badge ${story.tag === 'AI' ? 'is-ai' : 'is-tech'}`;
+        badge.setAttribute('translate', 'no');
+        badge.textContent = story.tag;
+
+        const memoBtn = document.createElement('button');
+        memoBtn.type = 'button';
+        memoBtn.className = 'row-action-btn';
+        memoBtn.textContent = '+메모';
+        memoBtn.setAttribute('aria-label', `${story.title} 빠른 메모에 추가`);
+        memoBtn.addEventListener('click', () => appendToMemo(story.title, story.url));
+
+        const saved = isStorySaved(story.id);
+        const saveBtn = document.createElement('button');
+        saveBtn.type = 'button';
+        saveBtn.className = `row-action-btn${saved ? ' is-saved' : ''}`;
+        saveBtn.textContent = saved ? '저장됨' : '저장';
+        saveBtn.setAttribute('aria-pressed', String(saved));
+        saveBtn.setAttribute('aria-label', `${story.title} ${saved ? '북마크 해제' : '북마크 저장'}`);
+        saveBtn.addEventListener('click', () => toggleStoryBookmark(story, saveBtn));
+
+        actions.append(badge, memoBtn, saveBtn);
+        top.append(titleNode, actions);
+        main.appendChild(top);
+
+        const meta = document.createElement('div');
+        meta.className = 'feed-meta tabular';
+
+        const domainSpan = document.createElement('span');
+        domainSpan.setAttribute('translate', 'no');
+        domainSpan.textContent = story.domain;
+        meta.appendChild(domainSpan);
+
+        const commentNode = createExternalOrTextNode('meta-link', `댓글 ${story.comments}개`, story.hnUrl);
+        meta.appendChild(commentNode);
+
+        const relTime = formatRelativeTime(story.time);
+        if (relTime) {
+          const timeSpan = document.createElement('span');
+          timeSpan.textContent = relTime;
+          meta.appendChild(timeSpan);
+        }
+
+        main.appendChild(meta);
+        li.append(scoreEl, main);
+        return li;
+      }
+
+      function createEmptyState(message, showReset) {
+        const box = document.createElement('div');
+        box.className = 'empty-state';
+        const p = document.createElement('p');
+        p.style.margin = '0';
+        p.textContent = message;
+        box.appendChild(p);
+
+        if (showReset) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'btn-ghost';
+          btn.textContent = '검색·필터 초기화';
+          btn.addEventListener('click', () => {
+            state.search = '';
+            state.keyword = '';
+            searchInput.value = '';
+            syncUrlState();
+            renderRadar();
+            searchInput.focus();
+          });
+          box.appendChild(btn);
+        }
+        return box;
+      }
+
+      function renderRadar(options = {}) {
+        updateBookmarkTabCount();
+        updateTabUi();
+        updateSortUi();
+
+        if (state.keyword) {
+          activeFilterBar.hidden = false;
+          activeKeywordLabel.textContent = state.keyword;
+        } else {
+          activeFilterBar.hidden = true;
+        }
+
+        tabPanel.replaceChildren();
+
+        const paperSource = state.tab === 'bookmarks' ? state.bookmarks.papers : (dashboardData.papers || []);
+        const storySource = state.tab === 'bookmarks' ? state.bookmarks.stories : (dashboardData.stories || []);
+
+        let filteredPapers = paperSource.filter((p) =>
+          matchesQuery([p.title, p.summary || '', ...(p.keywords || []), p.id])
+        );
+        let filteredStories = storySource.filter((s) =>
+          matchesQuery([s.title, s.domain || '', s.tag || '', s.by || ''])
+        );
+
+        if (state.sort === 'popular') {
+          filteredPapers = [...filteredPapers].sort((a, b) => b.upvotes - a.upvotes);
+          filteredStories = [...filteredStories].sort((a, b) => b.score - a.score);
+        }
+
+        const paperHot = computeHotThreshold(filteredPapers.map((p) => p.upvotes));
+        const storyHot = computeHotThreshold(filteredStories.map((s) => s.score));
+
+        // 'all' 탭에서는 결과가 0건인 빈 섹션 헤더를 표시하지 않음
+        const showPapers = state.tab === 'papers'
+          || (state.tab === 'all' && filteredPapers.length > 0)
+          || (state.tab === 'bookmarks' && filteredPapers.length > 0);
+
+        const showStories = state.tab === 'tech'
+          || (state.tab === 'all' && filteredStories.length > 0)
+          || (state.tab === 'bookmarks' && filteredStories.length > 0);
+
+        const hasFilter = Boolean(state.search || state.keyword);
+
+        if (showPapers) {
+          const sec = document.createElement('section');
+          sec.className = 'feed-section';
+
+          const head = document.createElement('div');
+          head.className = 'feed-section-head';
+          const h3 = document.createElement('h3');
+          h3.className = 'feed-section-title';
+          h3.textContent = 'AI 논문';
+          const cnt = document.createElement('span');
+          cnt.className = 'feed-section-count';
+          cnt.textContent = `(${filteredPapers.length})`;
+          h3.appendChild(cnt);
+
+          const hint = document.createElement('span');
+          hint.className = 'feed-section-hint';
+          hint.setAttribute('translate', 'no');
+          hint.textContent = 'Hugging Face Daily Papers';
+          head.append(h3, hint);
+          sec.appendChild(head);
+
+          if (filteredPapers.length > 0) {
+            const ul = document.createElement('ul');
+            ul.className = 'feed-list';
+            filteredPapers.forEach((p) => ul.appendChild(createPaperRow(p, paperHot)));
+            sec.appendChild(ul);
+          } else {
+            sec.appendChild(createEmptyState('조건에 맞는 AI 논문이 없습니다.', hasFilter));
+          }
+          tabPanel.appendChild(sec);
+        }
+
+        if (showStories) {
+          const sec = document.createElement('section');
+          sec.className = 'feed-section';
+
+          const head = document.createElement('div');
+          head.className = 'feed-section-head';
+          const h3 = document.createElement('h3');
+          h3.className = 'feed-section-title';
+          h3.textContent = '테크 화제';
+          const cnt = document.createElement('span');
+          cnt.className = 'feed-section-count';
+          cnt.textContent = `(${filteredStories.length})`;
+          h3.appendChild(cnt);
+
+          const hint = document.createElement('span');
+          hint.className = 'feed-section-hint';
+          hint.setAttribute('translate', 'no');
+          hint.textContent = 'Hacker News';
+          head.append(h3, hint);
+          sec.appendChild(head);
+
+          if (filteredStories.length > 0) {
+            const ul = document.createElement('ul');
+            ul.className = 'feed-list';
+            filteredStories.forEach((s) => ul.appendChild(createStoryRow(s, storyHot)));
+            sec.appendChild(ul);
+          } else {
+            sec.appendChild(createEmptyState('조건에 맞는 테크 글이 없습니다.', hasFilter));
+          }
+          tabPanel.appendChild(sec);
+        }
+
+        if (state.tab === 'bookmarks' && filteredPapers.length === 0 && filteredStories.length === 0) {
+          const totalBookmarks = state.bookmarks.papers.length + state.bookmarks.stories.length;
+          const msg = totalBookmarks === 0
+            ? '저장한 항목이 없습니다. 관심 있는 논문이나 글에서 저장 버튼을 눌러 모아 보세요.'
+            : '저장한 항목 중 검색 조건에 맞는 글이 없습니다.';
+          tabPanel.appendChild(createEmptyState(msg, totalBookmarks > 0 && hasFilter));
+        } else if (state.tab === 'all' && filteredPapers.length === 0 && filteredStories.length === 0) {
+          tabPanel.appendChild(createEmptyState('검색 조건에 맞는 항목이 없습니다.', hasFilter));
+        }
+
+        scheduleSummaryOverflowCheck();
+
+        if (options.restoreBookmarkFocus) {
+          const nextSaveBtn = tabPanel.querySelector('.row-action-btn.is-saved');
+          if (nextSaveBtn) nextSaveBtn.focus();
+          else tabBookmarksBtn.focus();
+        }
+      }
+
+      // --- 단축키 및 푸터 안내 패널 ---
+
+      const shortcutToggleBtn = document.getElementById('shortcut-toggle-btn');
+      const shortcutPanel = document.getElementById('shortcut-panel');
+
+      function setShortcutPanelOpen(open) {
+        shortcutPanel.hidden = !open;
+        shortcutToggleBtn.setAttribute('aria-expanded', String(open));
+      }
+
+      shortcutToggleBtn.addEventListener('click', () => {
+        setShortcutPanelOpen(shortcutPanel.hidden);
+      });
+
+      function isTypingTarget(el) {
+        if (!el || !(el instanceof Element)) return false;
+        const tag = el.tagName;
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return true;
+        if (el.isContentEditable) return true;
+        return Boolean(el.closest('[contenteditable="true"]'));
+      }
+
+      document.addEventListener('keydown', (e) => {
+        if (e.ctrlKey || e.metaKey || e.altKey) return;
+
+        if (e.key === 'Escape') {
+          if (!shortcutPanel.hidden) {
+            e.preventDefault();
+            setShortcutPanelOpen(false);
+            shortcutToggleBtn.focus();
+            return;
+          }
+          if (state.search || state.keyword) {
+            e.preventDefault();
+            state.search = '';
+            state.keyword = '';
+            searchInput.value = '';
+            syncUrlState();
+            renderRadar();
+            showToast('검색과 필터를 해제했습니다.');
+            return;
+          }
+          if (document.activeElement === searchInput) {
+            searchInput.blur();
+          }
+          return;
+        }
+
+        if (isTypingTarget(e.target)) return;
+
+        if (e.key === '/') {
+          e.preventDefault();
+          if (state.mobileView !== 'radar') setMobileView('radar', true);
+          searchInput.focus();
+          searchInput.select();
+        } else if (e.key === '1') {
+          if (state.mobileView !== 'radar') setMobileView('radar', true);
+          setActiveTab('all');
+        } else if (e.key === '2') {
+          if (state.mobileView !== 'radar') setMobileView('radar', true);
+          setActiveTab('papers');
+        } else if (e.key === '3') {
+          if (state.mobileView !== 'radar') setMobileView('radar', true);
+          setActiveTab('tech');
+        } else if (e.key === '4') {
+          if (state.mobileView !== 'radar') setMobileView('radar', true);
+          setActiveTab('bookmarks');
+        } else if (e.key === 's' || e.key === 'S') {
+          e.preventDefault();
+          toggleSort(true);
+        } else if (e.key === 'r' || e.key === 'R') {
+          e.preventDefault();
+          refreshAllLive({ trigger: 'shortcut' });
+        } else if (e.key === 'd' || e.key === 'D') {
+          e.preventDefault();
+          toggleTheme();
+        } else if (e.key === '?') {
+          e.preventDefault();
+          setShortcutPanelOpen(shortcutPanel.hidden);
+        }
+      });
+
+      // --- 다중 탭 localStorage 동기화 ---
+
+      window.addEventListener('storage', (e) => {
+        const key = e.key;
+        if (key === null || key === KEY_THEME) {
+          const nextTheme = readStorage(KEY_THEME, null);
+          if (nextTheme === 'dark' || nextTheme === 'light') applyTheme(nextTheme);
+        }
+        if (key === null || key === getFocusKey(currentDateKey)) {
+          state.focus = sanitizeFocus(readStorage(getFocusKey(currentDateKey), null));
+          renderFocus({ preserveFocus: true });
+        }
+        if (key === null || key === getTodosKey(currentDateKey)) {
+          state.todos = sanitizeTodos(readStorage(getTodosKey(currentDateKey), []));
+          renderTodos({ preserveFocus: true });
+        }
+        if (key === null || key === KEY_MEMO) {
+          const nextMemo = readStorage(KEY_MEMO, '');
+          const clean = typeof nextMemo === 'string' ? nextMemo : '';
+          if (clean !== state.memo) {
+            state.memo = clean;
+            memoArea.value = clean;
+            autoGrowMemo();
+            updateMemoUi(true, null);
+          }
+        }
+        if (key === null || key === KEY_BOOKMARKS) {
+          state.bookmarks = sanitizeBookmarks(readStorage(KEY_BOOKMARKS, null));
+          renderRadar();
+        }
+        if (key === null || key === KEY_CACHE) {
+          const nextCache = readStorage(KEY_CACHE, null);
+          if (applyCacheOverlay(nextCache)) {
+            renderWeather();
+            renderFx();
+            renderRadar();
+            setSyncStatus(`다른 탭에서 갱신됨 · ${dashboardData.fetchedAtKst}`, 'live');
+          }
+        }
+      });
+
+      // --- 실시간 API 패치 (엄격한 스키마·유한수 검증 + 빈 결과 예외 처리) ---
+
+      async function fetchWithTimeout(url, ms = 7000) {
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), ms);
+        try {
+          const res = await fetch(url, { signal: ctrl.signal });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          return await res.json();
+        } finally {
+          clearTimeout(timer);
+        }
+      }
+
+      async function refreshLiveWeather() {
+        const url = 'https://api.open-meteo.com/v1/forecast?latitude=37.5665&longitude=126.9780&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,relative_humidity_2m&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FSeoul&forecast_days=1';
+        const data = await fetchWithTimeout(url);
+        if (!data || typeof data !== 'object' || !data.current || !data.daily) {
+          throw new Error('날씨 응답 구조 오류');
+        }
+        const cur = data.current;
+        const daily = data.daily;
+        if (!Array.isArray(daily.temperature_2m_max) || daily.temperature_2m_max.length === 0
+          || !Array.isArray(daily.temperature_2m_min) || daily.temperature_2m_min.length === 0
+          || !Array.isArray(daily.precipitation_probability_max) || daily.precipitation_probability_max.length === 0) {
+          throw new Error('일별 기상 배열 비어 있음');
+        }
+        const code = Math.floor(requireFinite(cur.weather_code, 'weather_code'));
+        const nextWeather = {
+          city: '서울',
+          temp: requireFinite(cur.temperature_2m, 'temperature_2m'),
+          apparentTemp: requireFinite(cur.apparent_temperature, 'apparent_temperature'),
+          weatherCode: code,
+          condition: WEATHER_KO[code] || `기상코드 ${code}`,
+          humidity: requireFinite(cur.relative_humidity_2m, 'relative_humidity_2m'),
+          windSpeed: requireFinite(cur.wind_speed_10m, 'wind_speed_10m'),
+          tempMax: requireFinite(daily.temperature_2m_max[0], 'temperature_2m_max'),
+          tempMin: requireFinite(daily.temperature_2m_min[0], 'temperature_2m_min'),
+          precipProb: requireFinite(daily.precipitation_probability_max[0], 'precipitation_probability_max'),
+          updatedAt: typeof cur.time === 'string' ? cur.time : ''
+        };
+        dashboardData.weather = nextWeather;
+      }
+
+      async function refreshLiveFx() {
+        const k = getKstNow();
+        const baseDate = new Date(Date.UTC(k.y, k.m - 1, k.d) - 25 * 86400000);
+        const startStr = baseDate.toISOString().slice(0, 10);
+        const data = await fetchWithTimeout(`https://api.frankfurter.dev/v1/${startStr}..?base=USD&symbols=KRW,JPY,EUR`);
+        if (!data || typeof data !== 'object' || !data.rates || typeof data.rates !== 'object') {
+          throw new Error('환율 응답 구조 오류');
+        }
+        const rates = data.rates;
+        const dates = Object.keys(rates).sort();
+        const validEntries = [];
+        for (const d of dates) {
+          const entry = rates[d];
+          if (!entry || typeof entry !== 'object') continue;
+          const krw = toFiniteNumber(entry.KRW);
+          if (Number.isFinite(krw) && krw > 0) {
+            validEntries.push({ date: d, usdKrw: krw, raw: entry });
+          }
+        }
+        if (validEntries.length < 2) {
+          throw new Error('유효한 환율 시계열 부족');
+        }
+        const sliced = validEntries.slice(-14);
+        const latestItem = sliced[sliced.length - 1];
+        const prevItem = sliced[sliced.length - 2];
+        const usdKrw = latestItem.usdKrw;
+        const eurRate = requireFinite(latestItem.raw.EUR, 'EUR');
+        const jpyRate = requireFinite(latestItem.raw.JPY, 'JPY');
+        if (eurRate <= 0 || jpyRate <= 0) {
+          throw new Error('환율 기준 통화 값이 0 이하');
+        }
+        const eurKrw = usdKrw / eurRate;
+        const jpy100Krw = (usdKrw / jpyRate) * 100;
+        if (!Number.isFinite(eurKrw) || !Number.isFinite(jpy100Krw)) {
+          throw new Error('환율 계산 결과 비정상');
+        }
+        let deltaAbs = 0;
+        let deltaPct = 0;
+        if (prevItem && prevItem.usdKrw > 0) {
+          deltaAbs = usdKrw - prevItem.usdKrw;
+          deltaPct = (deltaAbs / prevItem.usdKrw) * 100;
+        }
+        if (!Number.isFinite(deltaAbs) || !Number.isFinite(deltaPct)) {
+          throw new Error('환율 변동률 계산 비정상');
+        }
+        dashboardData.fx = {
+          asOfDate: latestItem.date,
+          usdKrw,
+          eurKrw,
+          jpy100Krw,
+          deltaAbs,
+          deltaPct,
+          series: sliced.map((item) => ({ date: item.date, usdKrw: item.usdKrw }))
+        };
+      }
+
+      async function refreshLivePapers() {
+        const items = await fetchWithTimeout('https://huggingface.co/api/daily_papers?limit=8');
+        if (!Array.isArray(items)) {
+          throw new Error('AI 논문 응답이 배열이 아님');
+        }
+        const papers = [];
+        for (const entry of items) {
+          if (!entry || typeof entry !== 'object') continue;
+          const p = (entry.paper && typeof entry.paper === 'object') ? entry.paper : {};
+          const id = (typeof p.id === 'string' || typeof p.id === 'number') ? String(p.id).trim() : '';
+          const title = String(p.title || entry.title || '').trim();
+          if (!id || !title) continue;
+          const encodedId = encodeURIComponent(id);
+          const up = toFiniteNumber(p.upvotes);
+          const rawKeywords = Array.isArray(p.ai_keywords) ? p.ai_keywords : [];
+          papers.push({
+            id,
+            title,
+            url: `https://huggingface.co/papers/${encodedId}`,
+            arxivUrl: `https://arxiv.org/abs/${encodedId}`,
+            upvotes: Number.isFinite(up) && up >= 0 ? Math.floor(up) : 0,
+            publishedAt: String(entry.publishedAt || p.publishedAt || ''),
+            summary: String(p.ai_summary || entry.summary || p.summary || '').replace(/\s+/g, ' ').trim(),
+            keywords: rawKeywords.slice(0, 6).map((x) => String(x || '').trim()).filter(Boolean)
+          });
+        }
+        if (papers.length === 0) {
+          throw new Error('유효한 AI 논문 항목이 0건임');
+        }
+        dashboardData.papers = papers;
+      }
+
+      async function refreshLiveHn() {
+        const ids = await fetchWithTimeout('https://hacker-news.firebaseio.com/v0/topstories.json');
+        if (!Array.isArray(ids) || ids.length === 0) {
+          throw new Error('HN 인기 글 목록 비어 있음');
+        }
+        const topIds = ids.slice(0, 14);
+        const settled = await Promise.allSettled(
+          topIds.map((id) => fetchWithTimeout(`https://hacker-news.firebaseio.com/v0/item/${encodeURIComponent(String(id))}.json`))
+        );
+        const stories = [];
+        for (const res of settled) {
+          if (res.status !== 'fulfilled' || !res.value || typeof res.value !== 'object') continue;
+          const item = res.value;
+          if (item.deleted || item.dead || item.type !== 'story' || !item.title || item.id === undefined) continue;
+          const idStr = String(item.id).trim();
+          if (!idStr) continue;
+          const hnUrl = `https://news.ycombinator.com/item?id=${encodeURIComponent(idStr)}`;
+          const rawUrl = safeHttpUrl(item.url) || hnUrl;
+          let domain = 'news.ycombinator.com';
+          try { domain = new URL(rawUrl).hostname.replace(/^www\./, ''); } catch {}
+          const score = toFiniteNumber(item.score);
+          const comments = toFiniteNumber(item.descendants);
+          const time = toFiniteNumber(item.time);
+          stories.push({
+            id: idStr,
+            title: String(item.title).trim(),
+            url: rawUrl,
+            hnUrl,
+            domain,
+            score: Number.isFinite(score) && score >= 0 ? Math.floor(score) : 0,
+            comments: Number.isFinite(comments) && comments >= 0 ? Math.floor(comments) : 0,
+            by: typeof item.by === 'string' ? item.by.trim() : '',
+            time: Number.isFinite(time) && time >= 0 ? Math.floor(time) : 0,
+            tag: AI_RE.test(String(item.title)) ? 'AI' : 'Tech'
+          });
+          if (stories.length >= 12) break;
+        }
+        if (stories.length === 0) {
+          throw new Error('유효한 HN 항목이 0건임');
+        }
+        dashboardData.stories = stories;
+      }
+
+      // --- 실시간 통합 갱신 (중복 실행 방지 + try/finally 보장 + 캐시 저장) ---
+
+      const refreshBtn = document.getElementById('refresh-btn');
+      const refreshBtnLabel = refreshBtn.querySelector('.btn-label');
+      let isRefreshing = false;
+
+      async function refreshAllLive(options = {}) {
+        const trigger = options.trigger || 'manual';
+        if (isRefreshing) return;
+        isRefreshing = true;
+        refreshBtn.disabled = true;
+        refreshBtn.classList.add('is-spinning');
+        if (refreshBtnLabel) refreshBtnLabel.textContent = '갱신 중…';
+        setSyncStatus('실시간 데이터 불러오는 중…', 'snapshot');
+
+        try {
+          const tasks = [
+            { name: '날씨', fn: refreshLiveWeather },
+            { name: '환율', fn: refreshLiveFx },
+            { name: 'AI 논문', fn: refreshLivePapers },
+            { name: 'HN', fn: refreshLiveHn }
+          ];
+          const results = await Promise.allSettled(tasks.map((t) => t.fn()));
+          const succeeded = [];
+          const failed = [];
+          results.forEach((r, i) => {
+            if (r.status === 'fulfilled') {
+              succeeded.push(tasks[i].name);
+            } else {
+              failed.push(tasks[i].name);
+              console.warn(`Live refresh failed [${tasks[i].name}]:`, r.reason);
+            }
+          });
+
+          const k = getKstNow();
+          if (succeeded.length > 0) {
+            const savedAtKst = `${k.dateKey} ${k.hmStr} KST`;
+            dashboardData.fetchedAtKst = savedAtKst;
+            initialDataOrigin = 'cache';
+            writeStorage(KEY_CACHE, {
+              savedAtIso: k.now.toISOString(),
+              savedAtKst,
+              weather: dashboardData.weather,
+              fx: dashboardData.fx,
+              papers: dashboardData.papers,
+              stories: dashboardData.stories
+            });
+          }
+
+          renderWeather();
+          renderFx();
+          renderRadar();
+
+          if (failed.length === 0) {
+            setSyncStatus(`실시간 ${k.hmStr} KST`, 'live');
+            if (trigger !== 'auto') showToast('실시간 데이터를 모두 갱신했습니다.');
+          } else if (succeeded.length > 0) {
+            setSyncStatus(`일부 갱신 (${failed.join(', ')} 실패)`, 'warn');
+            if (trigger !== 'auto') showToast(`${failed.join(', ')} 갱신에 실패해 기존 데이터를 유지했습니다.`);
+          } else {
+            const fallbackTag = initialDataOrigin === 'cache' ? '캐시 유지' : '스냅샷 유지';
+            setSyncStatus(`연결 실패 (${fallbackTag})`, 'warn');
+            if (trigger !== 'auto') showToast('실시간 연결에 실패해 저장된 데이터를 유지했습니다.');
+          }
+        } catch (err) {
+          console.error('Unexpected refresh error:', err);
+          setSyncStatus('갱신 오류 (기존 유지)', 'warn');
+          if (trigger !== 'auto') showToast('갱신 중 오류가 발생했습니다.');
+        } finally {
+          isRefreshing = false;
+          refreshBtn.disabled = false;
+          refreshBtn.classList.remove('is-spinning');
+          if (refreshBtnLabel) refreshBtnLabel.textContent = '새로고침';
+        }
+      }
+
+      refreshBtn.addEventListener('click', () => refreshAllLive({ trigger: 'manual' }));
+
+      // --- 초기 렌더링 및 자동 실시간 갱신 ---
+
+      applyTheme(initialTheme);
+      setSyncStatus(initialOriginLabel, 'snapshot');
+      memoArea.value = state.memo;
+      updateMemoUi(true, null);
+      requestAnimationFrame(autoGrowMemo);
+      searchInput.value = state.search;
+      setMobileView(state.mobileView, false);
+      updateClock();
+      setInterval(updateClock, 1000);
+      renderWeather();
+      renderFx();
+      renderFocus();
+      renderTodos();
+      renderRadar();
+      refreshAllLive({ trigger: 'auto' });
+    })();
+  </script>
+</body>
+</html>
