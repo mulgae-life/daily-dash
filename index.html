@@ -37,6 +37,7 @@
       --line: #DDE1DA;
       --line-strong: #C4CBC0;
       --ink: #13171D;
+      --ink-body: #2B333E;
       --ink-muted: #525C68;
       --signal: #1D46B8;
       --signal-hover: #173A9B;
@@ -68,6 +69,7 @@
       --line: #222B37;
       --line-strong: #344254;
       --ink: #E6EDF3;
+      --ink-body: #CBD5E1;
       --ink-muted: #8E9BA8;
       --signal: #6EA8FE;
       --signal-hover: #8BBCFF;
@@ -1066,9 +1068,10 @@
 
     .feed-section-head {
       display: flex;
+      flex-wrap: wrap;
       align-items: baseline;
       justify-content: space-between;
-      gap: 8px;
+      gap: 4px 10px;
       margin-bottom: 6px;
     }
 
@@ -1092,7 +1095,6 @@
     .feed-section-hint {
       font-size: 12px;
       color: var(--ink-muted);
-      white-space: nowrap;
     }
 
     .feed-list {
@@ -1227,10 +1229,54 @@
       font-weight: 600;
     }
 
+    .feed-original-title {
+      margin: 3px 0 0;
+      font-size: 12.5px;
+      font-weight: 450;
+      line-height: 1.4;
+      color: var(--ink-muted);
+      overflow-wrap: anywhere;
+    }
+
+    .summary-bullets {
+      list-style: none;
+      margin: 9px 0 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-width: 72ch;
+    }
+
+    .summary-bullets.is-compact {
+      margin-top: 7px;
+      gap: 4px;
+    }
+
+    .summary-bullets li {
+      position: relative;
+      padding-left: 14px;
+      font-size: 13.5px;
+      line-height: 1.62;
+      color: var(--ink-body);
+      text-wrap: pretty;
+    }
+
+    .summary-bullets li::before {
+      content: '';
+      position: absolute;
+      left: 2px;
+      top: 9px;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background-color: var(--line-strong);
+    }
+
     .paper-summary {
       margin: 6px 0 0;
       font-size: 13.5px;
-      color: var(--ink-muted);
+      color: var(--ink-body);
       line-height: 1.6;
       max-width: 68ch;
       text-wrap: pretty;
@@ -1264,7 +1310,7 @@
     }
 
     .feed-meta {
-      margin-top: 8px;
+      margin-top: 10px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -1787,25 +1833,30 @@
         order: 1;
       }
 
-      .paper-summary {
+      .feed-original-title {
         order: 2;
       }
 
-      .summary-toggle {
+      .summary-bullets,
+      .paper-summary {
         order: 3;
+      }
+
+      .summary-toggle {
+        order: 4;
         align-self: flex-start;
         margin: -6px 0 -4px;
         padding: 0 2px;
       }
 
       .feed-meta {
-        order: 4;
-        margin-top: 6px;
+        order: 5;
+        margin-top: 8px;
         gap: 4px 10px;
       }
 
       .feed-actions {
-        order: 5;
+        order: 6;
         width: 100%;
         justify-content: flex-start;
         flex-wrap: wrap;
@@ -2048,7 +2099,7 @@
 
       <div id="active-filter-bar" class="active-filter-bar" hidden>
         <span>적용된 필터</span>
-        <span id="active-keyword-label" class="active-tag-chip" translate="no"></span>
+        <span id="active-keyword-label" class="active-tag-chip"></span>
         <button id="clear-keyword-btn" type="button" class="btn-ghost">필터 해제</button>
       </div>
 
@@ -2058,7 +2109,7 @@
 
   <footer class="desk-footer">
     <div class="footer-bar">
-      <span>데이터 출처: <span translate="no">Open-Meteo</span>, <span translate="no">Frankfurter</span>, <span translate="no">Hugging Face</span>, <span translate="no">Hacker News</span> — 개인 메모와 체크리스트는 이 브라우저에만 저장됩니다.</span>
+      <span>데이터 출처: <span translate="no">Open-Meteo</span>, <span translate="no">Frankfurter</span>, <span translate="no">Hugging Face</span> · <span translate="no">Hacker News</span> (<span translate="no">Gemma 4</span> 일간 요약) — 개인 메모와 체크리스트는 이 브라우저에만 저장됩니다.</span>
       <button id="shortcut-toggle-btn" type="button" class="btn-ghost" aria-expanded="false" aria-controls="shortcut-panel">
         <span class="mono" translate="no">?</span> 단축키
       </button>
@@ -2076,7 +2127,7 @@
 
   <div id="toast-region" class="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
 
-  <script id="seed-data" type="application/json">{"fetchedAtKst":"2026-12-08 16:54 KST","fetchedAtIso":"2026-12-08T16:54:59+09:00","weather":{"city":"서울","temp":7.4,"apparentTemp":4.9,"weatherCode":3,"condition":"흐림","humidity":79,"windSpeed":7.1,"tempMax":8.0,"tempMin":6.1,"precipProb":100,"updatedAt":"2026-12-08T16:45"},"fx":{"asOfDate":"2026-12-07","usdKrw":1312.32,"eurKrw":1425.83,"jpy100Krw":818.0,"deltaAbs":-7.53,"deltaPct":-0.57,"series":[{"date":"2026-11-18","usdKrw":1332.33},{"date":"2026-11-19","usdKrw":1328.45},{"date":"2026-11-20","usdKrw":1339.44},{"date":"2026-11-23","usdKrw":1348.85},{"date":"2026-11-24","usdKrw":1344.51},{"date":"2026-11-25","usdKrw":1345.4},{"date":"2026-11-26","usdKrw":1344.65},{"date":"2026-11-27","usdKrw":1334.9},{"date":"2026-11-30","usdKrw":1330.89},{"date":"2026-12-01","usdKrw":1327.45},{"date":"2026-12-02","usdKrw":1327.39},{"date":"2026-12-03","usdKrw":1321.5},{"date":"2026-12-04","usdKrw":1319.85},{"date":"2026-12-07","usdKrw":1312.32}]},"papers":[{"id":"2612.11533","title":"LoopMax: Aggressive Speculative Decoding for Looped Transformers","url":"https://huggingface.co/papers/2612.11533","arxivUrl":"https://arxiv.org/abs/2612.11533","upvotes":6,"publishedAt":"2026-12-06T19:00:00.000Z","summary":"LoopMax is a speculative decoding framework for looped Transformers that reuses pretrained weights and final-loop prefix KV cache to draft tokens in parallel at shallow depth and verifies across recurrent depths, yielding large decoding speedups and longer acceptance lengths.","keywords":["Looped Transformers","shared Transformer blocks","recurrent depths","decoding latency"]},{"id":"2612.10935","title":"ManyUp: Multi-View Any Feature Upsampling","url":"https://huggingface.co/papers/2612.10935","arxivUrl":"https://arxiv.org/abs/2612.10935","upvotes":23,"publishedAt":"2026-12-03T19:00:00.000Z","summary":"Lifting 2D features from pretrained visual foundation models (VFMs) onto reconstructed 3D geometry is a compelling paradigm for open-world 3D scene understanding, yet it faces two tightly coupled challenges: coarse patch resolution and cross-view inconsistency. Existing approaches address these issues in isolation. We introduce ManyUp (Multi-view Any Feature Upsampling), a feature-agnostic framework that jointly upsamples and aggregates multi-view features from any frozen VFM in a single feed-forward pass. Learning correspondences implicitly via all-to-all cross-view attention scales poorly to dense pixel queries and tends to overfit to a specific backbone. Instead, we use dense 3D pointmaps readily available from geometric foundation models as an explicit geometric bridge across views. Specifically, ManyUp extends the local 2D window attention to a multi-view 3D neighborhood, in which each high-resolution pixel query attends to its K nearest 3D patches across all views. Trained once, ManyUp generalizes zero-shot to unseen VFMs while preserving their native feature spaces. Across 2D and 3D tasks including open-vocabulary segmentation, mask transfer, part segmentation, part-aware grasping, and robot manipulation policy learning, ManyUp consistently outperforms prior upsampling and lifting baselines, and matches or surpasses recent self-supervised 3D foundation models under 3D linear probing.","keywords":[]},{"id":"2612.11007","title":"ReEmbody: Cross-Embodiment Robot Learning via Zero-Shot Data Transfer","url":"https://huggingface.co/papers/2612.11007","arxivUrl":"https://arxiv.org/abs/2612.11007","upvotes":20,"publishedAt":"2026-12-06T19:00:00.000Z","summary":"Robot datasets continue to grow, yet a new embodiment can still lack training data for tasks already demonstrated on other robots. Differences in mechanics, action interfaces, and camera observations limit the transfer of these recordings, creating a gap between the availability of robot data and its usability across embodiments. We present ReEmbody, a framework for zero-shot cross-embodiment data transfer that converts source demonstrations into real-ready training data without collecting task-specific target demonstrations. To preserve task relations and interaction order across embodiments, ReEmbody binds predefined task-family relation contracts to reconstructed source objects and extracts contact and timing evidence through source replay. These cues guide an LLM agent to develop controllers with target-specific grasps and motions and refine them through measured task and physical feedback. Accepted executions are rendered in a target workspace model, producing synchronized target-camera observations paired with target actions for policy fine-tuning. Across three tasks on two differently configured real robots, policies fine-tuned on the transferred data achieve 78.3-85.0% mean success without further real-world training. Across 16 RoboTwin 2.0 task-body pairs, ReEmbody achieves 67.7% controller success and 51.8% learned-policy success, compared with 50.9% and 33.3% for our RoboTwin code-generation baseline.","keywords":[]},{"id":"2611.35389","title":"CarryQ: Temporal Error Compensation for Robot Action Tokenization","url":"https://huggingface.co/papers/2611.35389","arxivUrl":"https://arxiv.org/abs/2611.35389","upvotes":1,"publishedAt":"2026-11-25T19:00:00.000Z","summary":"A residual-feedback encoder for robot action tokenization coordinates errors across time to reduce cumulative command error and improve replay and real-robot insertion success under fixed token budgets.","keywords":["robot action tokenization","residual-feedback encoder","codebook","decoder"]},{"id":"2611.40377","title":"StepJEPA: Step-Level Joint-Embedding Prediction as a Paradigm for Adaptive Latent Reasoning in Language Models","url":"https://huggingface.co/papers/2611.40377","arxivUrl":"https://arxiv.org/abs/2611.40377","upvotes":1,"publishedAt":"2026-12-06T19:00:00.000Z","summary":"StepJEPA encodes logical steps into latent blocks and trains a shared autoregressive transformer with a JEPA transition loss, collapse regularization, joint step decoding, and adaptive halting to improve latent reasoning and depth extrapolation.","keywords":["Chain-of-thought (CoT)","token-by-token generation","latent-reasoning paradigms","indirect language-modeling supervision"]},{"id":"2612.01093","title":"Revisiting SPIR-Based PSI: A Computational Perspective","url":"https://huggingface.co/papers/2612.01093","arxivUrl":"https://arxiv.org/abs/2612.01093","upvotes":0,"publishedAt":"2026-11-30T19:00:00.000Z","summary":"Private Information Retrieval (PIR) and Private Set Intersection (PSI) are fundamental privacy-enhancing primitives with growing relevance in cloud-based applications. In the multi-server setting, information-theoretically secure PSI can be obtained from information-theoretically secure symmetric PIR. We extend this connection to the single-server setting by relaxing the security requirement from information-theoretic to computational guarantees. Our main result shows that any com- putationally secure symmetric PIR protocol can be transformed into a computationally secure PSI scheme, enabling a generic way to define new PSI schemes under widely used cryptographic assumptions.","keywords":[]},{"id":"2612.10880","title":"PATHOS: Evaluating Emotional Narration in LLM-Generated Long-Form News","url":"https://huggingface.co/papers/2612.10880","arxivUrl":"https://arxiv.org/abs/2612.10880","upvotes":1,"publishedAt":"2026-12-06T19:00:00.000Z","summary":"PATHOS evaluates emotional narrative in long-form LLM-generated news, showing that LLM articles place readers at greater emotional distance, shift arousal peaks earlier, and use fewer emotion categories than human reporting, with model-specific differences and factual enrichment reducing distance but not emotion dynamics.","keywords":["large language models (LLMs)","frontier LLMs","GPT-5.4","Qwen3-Max"]},{"id":"2612.11222","title":"Seoul Drive Model: Turning Real-World Streets into Programmable Driving Worlds","url":"https://huggingface.co/papers/2612.11222","arxivUrl":"https://arxiv.org/abs/2612.11222","upvotes":74,"publishedAt":"2026-12-06T19:00:00.000Z","summary":"A programmable driving world model couples city-scale traffic simulation with video generation to ground both streets and traffic, enabling what-if questions about real cities.","keywords":["world models","video generation","street-view images","city-scale traffic simulation"]}],"stories":[{"id":"50803268","title":"Allstate CEO: widespread tech outage was 'necessary' and done 'intentionally'","url":"https://techcrunch.com/2026/12/07/allstate-ceo-says-widespread-tech-outage-was-necessary-and-done-intentionally/","hnUrl":"https://news.ycombinator.com/item?id=50803268","domain":"techcrunch.com","score":228,"comments":107,"by":"wglb","time":1796694188,"tag":"Tech"},{"id":"50800677","title":"Unprivileged users can hijack TCP ports on Linux kernels since 4.11","url":"https://www.openwall.com/lists/oss-security/2026/12/07/3","hnUrl":"https://news.ycombinator.com/item?id=50800677","domain":"openwall.com","score":566,"comments":133,"by":"acossta","time":1796677586,"tag":"Tech"},{"id":"50798828","title":"Thank You HN: Six Years of Mathematics","url":"https://news.ycombinator.com/item?id=50798828","hnUrl":"https://news.ycombinator.com/item?id=50798828","domain":"news.ycombinator.com","score":905,"comments":103,"by":"susam","time":1796669169,"tag":"Tech"},{"id":"50803168","title":"Finding a zero-day RCE in Zoom's custom video codec","url":"https://mrbruh.com/zoom/","hnUrl":"https://news.ycombinator.com/item?id=50803168","domain":"mrbruh.com","score":167,"comments":25,"by":"mtlynch","time":1796693575,"tag":"Tech"},{"id":"50797973","title":"Ask HN: Is learning a waste of time?","url":"https://news.ycombinator.com/item?id=50797973","hnUrl":"https://news.ycombinator.com/item?id=50797973","domain":"news.ycombinator.com","score":609,"comments":527,"by":"dylanhouli","time":1796665056,"tag":"Tech"},{"id":"50803387","title":"Neural Deformable Optimizer: a learned iterative solver for cloth simulation","url":"https://zhoujingyu.com/nedo/","hnUrl":"https://news.ycombinator.com/item?id=50803387","domain":"zhoujingyu.com","score":95,"comments":11,"by":"lnyan","time":1796695403,"tag":"AI"},{"id":"50800830","title":"21-year-old Linux kernel flaw enables firewall bypass via crafted IPv6 packets","url":"https://orca.security/resources/blog/21-year-old-linux-kernel-flaw-enables-firewall-bypass-via-crafted-ipv6-packets/","hnUrl":"https://news.ycombinator.com/item?id=50800830","domain":"orca.security","score":247,"comments":78,"by":"talboren","time":1796678441,"tag":"Tech"},{"id":"50776954","title":"From a 2000 Motorola T900 pager to an ESP32 Meshtastic node","url":"https://est900.com/writeup","hnUrl":"https://news.ycombinator.com/item?id=50776954","domain":"est900.com","score":27,"comments":1,"by":"titusblair","time":1796498864,"tag":"Tech"},{"id":"50797510","title":"They are vibecoding in the field","url":"https://fig.blue/posts/they-are-vibecoding-in-the-field/","hnUrl":"https://news.ycombinator.com/item?id=50797510","domain":"fig.blue","score":536,"comments":296,"by":"nathanfig","time":1796662854,"tag":"Tech"},{"id":"50796504","title":"Ask HN: Is AI \"Skill\" Irrelevant?","url":"https://news.ycombinator.com/item?id=50796504","hnUrl":"https://news.ycombinator.com/item?id=50796504","domain":"news.ycombinator.com","score":309,"comments":277,"by":"nonethewiser","time":1796657946,"tag":"AI"},{"id":"50799662","title":"Cohere Transcribe 2: Open-Weight Speech Recognition","url":"https://cohere.com/blog/transcribe-2","hnUrl":"https://news.ycombinator.com/item?id=50799662","domain":"cohere.com","score":346,"comments":104,"by":"handfuloflight","time":1796672994,"tag":"Tech"},{"id":"50799160","title":"Show HN: I found a dead Microsoft URL on a $3 shirt and registered it","url":"https://defyallchallenges.com/", "hnUrl":"https://news.ycombinator.com/item?id=50799160","domain":"defyallchallenges.com","score":314,"comments":69,"by":"blnkhz","time":1796670684,"tag":"Tech"}]}</script>
+  <script id="seed-data" type="application/json">{"fetchedAtKst":"2026-12-10 16:46 KST","fetchedAtIso":"2026-12-10T16:46:00+09:00","briefingMeta":{"dateKst":"2026-12-10","generatedAtKst":"2026-12-10 16:46 KST","model":"gemma-4-31b-it"},"weather":{"city":"서울","temp":7.4,"apparentTemp":4.9,"weatherCode":3,"condition":"흐림","humidity":79,"windSpeed":7.1,"tempMax":8.0,"tempMin":6.1,"precipProb":100,"updatedAt":"2026-12-08T16:45"},"fx":{"asOfDate":"2026-12-07","usdKrw":1312.32,"eurKrw":1425.83,"jpy100Krw":818.0,"deltaAbs":-7.53,"deltaPct":-0.57,"series":[{"date":"2026-11-18","usdKrw":1332.33},{"date":"2026-11-19","usdKrw":1328.45},{"date":"2026-11-20","usdKrw":1339.44},{"date":"2026-11-23","usdKrw":1348.85},{"date":"2026-11-24","usdKrw":1344.51},{"date":"2026-11-25","usdKrw":1345.4},{"date":"2026-11-26","usdKrw":1344.65},{"date":"2026-11-27","usdKrw":1334.9},{"date":"2026-11-30","usdKrw":1330.89},{"date":"2026-12-01","usdKrw":1327.45},{"date":"2026-12-02","usdKrw":1327.39},{"date":"2026-12-03","usdKrw":1321.5},{"date":"2026-12-04","usdKrw":1319.85},{"date":"2026-12-07","usdKrw":1312.32}]},"papers":[{"id":"2612.11844","titleKo":"Coding2Anything: 코드 생성을 통한 범용 미디어·가상 세계·물리 제어 패러다임","titleOriginal":"Coding2Anything","url":"https://huggingface.co/papers/2612.11844","arxivUrl":"https://arxiv.org/abs/2612.11844","upvotes":57,"publishedAt":"2026-12-05T19:00:00.000Z","summaryLines":["코딩 에이전트(Coding Agent)가 소프트웨어 개발을 넘어 미디어 제작, 인터랙티브 가상 세계 구축, 물리적 제어 영역까지 확장되는 흐름을 분석합니다.","생성된 코드가 도메인 도구의 연산 종류와 실행 순서·조건을 규정하는 생성·제어 인터페이스 역할을 한다는 점에 주목해 이를 'Coding2Anything' 패러다임으로 정립합니다.","논문은 7개 도메인의 대표 시스템과 방법론, 벤치마크(Benchmark)를 검토하며 생성 코드가 무엇을 제어하고 어떻게 실행·평가되는지 비교합니다.","단순한 코드 실행 성공과 실제 과제 완수를 명확히 구분하고, 반복 수정 과정에서 초기 요구사항이 끝까지 보존되는지를 핵심 평가 기준으로 삼습니다.","앞으로 사용 중 진화하는 대화형 세계와 새로운 관측에 적응하는 물리적 워크플로우를 코드 기반으로 구현할 수 있는 방향성을 제시합니다."],"keywords":["코딩 에이전트(Coding Agent)","코드 기반 제어","범용 생성 패러다임","벤치마크 분석"]},{"id":"2612.15097","titleKo":"WeMM-Embedding-Omni: 모든 모달리티와 과제를 아우르는 범용 임베딩 모델군","titleOriginal":"WeMM-Embedding-Omni: Pushing the Embedding Frontier Across Modalities, Tasks, and Scales","url":"https://huggingface.co/papers/2612.15097","arxivUrl":"https://arxiv.org/abs/2612.15097","upvotes":38,"publishedAt":"2026-12-08T19:00:00.000Z","summaryLines":["텍스트, 이미지, 시각 문서, 단독 오디오, 오디오·비디오 영상 및 교차 입력을 모두 처리하는 범용 옴니모달 임베딩(Omnimodal Embedding) 모델군을 제안합니다.","모델 크기는 0.9B부터 35B-A3B까지 유연한 출력 차원으로 구성되며, 대규모 정렬·다중 교사 증류(Distillation)·폐쇄형 의사결정 결합 학습의 3단계로 훈련합니다.","통합 바이인코더(Bi-encoder) 구조 안에서 검색과 표현 학습뿐 아니라 폐쇄형 의사결정 과제까지 함께 학습해 범용성을 높였습니다.","35B-A3B 모델은 MMEB-v3에서 65.4점을 기록해 기존 모델을 크게 앞질렀고, 0.9B 경량 모델도 더 큰 베이스라인 다수를 넘었으며 MAEB·MVEB에서 약 10점 우위를 보였습니다.","MIEB-lite, MTEB 및 실제 WeChat 서비스 과제에서도 높은 성능 향상을 입증했으며 모델 가중치와 코드를 공개했습니다."],"keywords":["옴니모달 임베딩(Embedding)","바이인코더(Bi-encoder)","다중 교사 증류","멀티모달 검색"]},{"id":"2612.11463","titleKo":"CausalViT: 백만 토큰 규모까지 확장하는 네이티브 인과적 비전 인코더","titleOriginal":"CausalViT: A Native Causal Vision Encoder at Million-Token Scale","url":"https://huggingface.co/papers/2612.11463","arxivUrl":"https://arxiv.org/abs/2612.11463","upvotes":37,"publishedAt":"2026-12-06T19:00:00.000Z","summaryLines":["백만 토큰 규모 시퀀스에서도 고정된 히스토리 메모리를 유지하면서 세밀한 공간 의미를 보존하는 네이티브 인과적 비전 인코더(Causal Vision Encoder)를 제안합니다.","프레임 내 양방향 상호작용과 프레임 간 엄격한 인과성을 3:1 비율로 결합하고, KDA로 장기 문맥을 전파하며 MoTA로 최근 구간을 직접 참조합니다.","200억 개 이미지-텍스트 쌍으로 1단계 사전학습을 수행한 뒤, 50억 개 이미지-텍스트와 100만 시간 분량 비디오-텍스트 데이터로 2단계 학습을 진행했습니다.","질의 독립적 희소 토큰 선택기(PatchSelector)와 온폴리시 증류(D2S-OPD)를 결합해 시각 토큰의 60~75%를 제거하면서도 정확도 손실을 거의 내지 않습니다.","기존 비전 인코더 대비 이미지 이해 평균 +3.40 향상을 보였고, 256K 문맥에서 LLM 프리필(Prefill) 속도를 2.23배 높여 장시간 영상 에이전트에 적합합니다."],"keywords":["인과적 비전 인코더","장문맥 비디오(Long Video)","토큰 선택(PatchSelector)","프리필 가속"]}],"stories":[{"id":"50826306","titleKo":"AI가 뚫은 인터넷 암호화, NSA가 고른 새 자물쇠를 믿어도 될까","titleOriginal":"The internet needs new locks. Don't let NSA pick them","url":"https://soghoian.net/blog/internet-needs-new-locks/","hnUrl":"https://news.ycombinator.com/item?id=50826306","domain":"soghoian.net","score":983,"comments":392,"by":"charlieok","time":1796840207,"tag":"보안","summaryLines":["OpenAI와 Anthropic이 기존 인터넷 암호화 체계의 취약점을 확인해 미국 정부에 알리자, NSA가 양자내성 암호(Post-Quantum Cryptography)로의 즉각 전환을 권고했습니다.","저자는 과거 암호 표준 약화 전력이 있고 연구를 비공개로 돌리려는 NSA 목록만 따르지 말고 독립 암호학계가 검증한 가장 안전한 대안을 택해야 한다고 지적합니다.","HN 토론에서는 과거 DES 사례와 비트코인 secp256k1의 안전성 지표 역할, 하이브리드 서명 도입 필요성을 두고 활발한 논쟁이 벌어졌습니다."]},{"id":"50823377","titleKo":"Theta: 신경망 가중치를 직접 학습한 최초의 파운데이션 모델","titleOriginal":"Theta – A foundation model trained on neural network weights directly","url":"https://weightspacelabs.ai/theta/","hnUrl":"https://news.ycombinator.com/item?id=50823377","domain":"weightspacelabs.ai","score":534,"comments":176,"by":"goatley","time":1796828398,"tag":"AI","summaryLines":["Weight Space Labs가 텍스트나 이미지가 아닌 오픈웨이트 모델 5만 개의 가중치(Weight) 자체를 인코딩·디코딩하도록 훈련한 3B 파라미터 모델 Theta를 공개했습니다.","ResNet-50을 2배 압축·복원한 뒤 잠재 공간(Latent Space) 정제 10단계만으로 ImageNet 67.4% 정확도를 달성했고, CNN 학습에서도 Adam 대비 2.8배 적은 단계로 66%에 도달했습니다.","HN에서는 변분 오토인코더(VAE) 구조를 파운데이션 모델로 명명한 점과 3B 초과 대형 모델에서의 확장성 검증이 아직 부족하다는 지적이 나왔습니다."]},{"id":"50829167","titleKo":"Olo: BeOS 감성에 AI 에이전트 연동을 결합한 Rust 기반 리눅스 데스크톱","titleOriginal":"Olo – A whole desktop for Linux, in the spirit of BeOS","url":"https://olo-desktop.com/","hnUrl":"https://news.ycombinator.com/item?id=50829167","domain":"olo-desktop.com","score":365,"comments":178,"by":"akka47","time":1796851784,"tag":"개발","summaryLines":["Wayland 윈도우 서버와 24개 네이티브 앱을 Rust로 구현하고, 백그라운드 폴링 없이 BeOS의 노란 탭·창별 메뉴바 인터페이스를 계승한 리눅스 데스크톱(MIT 라이선스)입니다.","모든 창 상태를 AI 에이전트가 직접 읽을 수 있고 다중 에이전트(Claude Code, Codex, Antigravity 등) 관리 도구와 로컬 명령 팔레트를 기본 내장했습니다.","제작자가 실사용 환경으로 직접 쓰고 있는 베타 버전(Fedora 44/45 지원)이며, HN에서는 가벼운 네이티브 UI에 대한 호평과 AI 마케팅 문구에 대한 피로감이 함께 나타났습니다."]},{"id":"50833479","titleKo":"오픈웨이트 AI 모델 공개를 위축시킬 수 있는 미국 Safe AI Act 초안","titleOriginal":"US draft law that could restrict publication of open weights AI models [pdf]","url":"https://sarajacobs.house.gov/imo/media/doc/safe_ai_act.pdf","hnUrl":"https://news.ycombinator.com/item?id=50833479","domain":"sarajacobs.house.gov","score":253,"comments":159,"by":"freakynit","time":1796876675,"tag":"AI","summaryLines":["미국 의회 법안 초안(802조 a항 2호)은 제3자가 모델을 파인튜닝(Fine-tuning)하거나 수정해 일으킨 예측 가능한 피해까지 원 개발자가 책임지도록 규정했습니다.","AI의 법적 정의가 목표에 따라 예측·추천·결정을 수행하는 기계 시스템 전반으로 포괄 지정돼 일반 소프트웨어까지 규제 대상에 포함될 우려가 큽니다.","HN에서는 이 법안이 통과되면 미국 내 오픈웨이트(Open Weights) 모델 공개가 사실상 중단돼 해외 연구소에만 유리해질 것이라는 비판이 이어졌습니다."]},{"id":"50828804","titleKo":"레거시 .NET Framework, 비인증 원격 코드 실행(RCE) 취약점 실제 악용 확인","titleOriginal":".NET Framework flaw lets unauthenticated attackers run code","url":"https://radar.cloudflare.com/zero-wire/dotnet-framework-aspnet-iis-rce","hnUrl":"https://news.ycombinator.com/item?id=50828804","domain":"radar.cloudflare.com","score":210,"comments":84,"by":"testemailfordg2","time":1796850184,"tag":"보안","summaryLines":["구형 .NET Framework의 ASP.NET·IIS 런타임 컴파일 파이프라인에서 인증 없는 공격자가 원격 코드를 실행(RCE)할 수 있는 심각한 취약점이 확인됐습니다.",".NET Core 및 .NET 5 이상 버전은 안전하지만, 영국 NCSC가 실제 악용 사례를 포착했고 기본 IIS 웹사이트에 구형 프레임워크가 켜진 사례가 많아 주의가 필요합니다.","HN 운영자들은 실제 탐색 트래픽 피해 경험을 공유하며 .NET Core 마이그레이션과 관리형 웹 방화벽(WAF) 적용의 중요성을 강조했습니다."]}]}</script>
 
   <script>
     (() => {
@@ -2106,12 +2157,13 @@
       const VALID_TABS = new Set(['all', 'papers', 'tech', 'bookmarks']);
       const VALID_SORTS = new Set(['default', 'popular']);
       const VALID_VIEWS = new Set(['desk', 'radar']);
+      const VALID_STORY_TAGS = new Set(['AI', '보안', '개발', '인프라', '테크']);
 
       const STORAGE_PREFIX = 'daily-desk-v1';
       const KEY_THEME = `${STORAGE_PREFIX}:theme`;
       const KEY_MEMO = `${STORAGE_PREFIX}:memo`;
       const KEY_BOOKMARKS = `${STORAGE_PREFIX}:bookmarks`;
-      const KEY_CACHE = `${STORAGE_PREFIX}:cache`;
+      const KEY_CACHE = `${STORAGE_PREFIX}:cache-v2`;
       const KEY_VIEW = `${STORAGE_PREFIX}:view`;
 
       const krwFormatter = new Intl.NumberFormat('ko-KR', {
@@ -2273,21 +2325,30 @@
       function sanitizePaper(raw) {
         if (!raw || typeof raw !== 'object') return null;
         const id = typeof raw.id === 'string' || typeof raw.id === 'number' ? String(raw.id).trim() : '';
-        const title = typeof raw.title === 'string' ? raw.title.trim() : '';
-        if (!id || !title) return null;
+        const titleKo = (typeof raw.titleKo === 'string' ? raw.titleKo.trim() : '')
+          || (typeof raw.title === 'string' ? raw.title.trim() : '');
+        if (!id || !titleKo) return null;
+        const titleOriginal = typeof raw.titleOriginal === 'string' ? raw.titleOriginal.trim() : '';
         const encodedId = encodeURIComponent(id);
         const up = toFiniteNumber(raw.upvotes);
+        const summaryLines = Array.isArray(raw.summaryLines)
+          ? raw.summaryLines.map((line) => (typeof line === 'string' ? line.replace(/\s+/g, ' ').trim() : '')).filter(Boolean).slice(0, 5)
+          : [];
+        const legacySummary = typeof raw.summary === 'string' ? raw.summary.replace(/\s+/g, ' ').trim() : '';
         const keywords = Array.isArray(raw.keywords)
           ? raw.keywords.map((k) => (typeof k === 'string' ? k.trim() : '')).filter(Boolean).slice(0, 6)
           : [];
         return {
           id,
-          title,
+          title: titleKo,
+          titleKo,
+          titleOriginal,
           url: safeHttpUrl(raw.url) || `https://huggingface.co/papers/${encodedId}`,
           arxivUrl: safeHttpUrl(raw.arxivUrl) || `https://arxiv.org/abs/${encodedId}`,
           upvotes: Number.isFinite(up) && up >= 0 ? Math.floor(up) : 0,
           publishedAt: typeof raw.publishedAt === 'string' ? raw.publishedAt : '',
-          summary: typeof raw.summary === 'string' ? raw.summary.replace(/\s+/g, ' ').trim() : '',
+          summaryLines,
+          summary: summaryLines.length > 0 ? summaryLines.join(' ') : legacySummary,
           keywords
         };
       }
@@ -2295,8 +2356,10 @@
       function sanitizeStory(raw) {
         if (!raw || typeof raw !== 'object') return null;
         const id = typeof raw.id === 'string' || typeof raw.id === 'number' ? String(raw.id).trim() : '';
-        const title = typeof raw.title === 'string' ? raw.title.trim() : '';
-        if (!id || !title) return null;
+        const titleKo = (typeof raw.titleKo === 'string' ? raw.titleKo.trim() : '')
+          || (typeof raw.title === 'string' ? raw.title.trim() : '');
+        if (!id || !titleKo) return null;
+        const titleOriginal = typeof raw.titleOriginal === 'string' ? raw.titleOriginal.trim() : '';
         const encodedId = encodeURIComponent(id);
         const hnUrl = safeHttpUrl(raw.hnUrl) || `https://news.ycombinator.com/item?id=${encodedId}`;
         const url = safeHttpUrl(raw.url) || hnUrl;
@@ -2311,9 +2374,19 @@
         const score = toFiniteNumber(raw.score);
         const comments = toFiniteNumber(raw.comments);
         const time = toFiniteNumber(raw.time);
+        const summaryLines = Array.isArray(raw.summaryLines)
+          ? raw.summaryLines.map((line) => (typeof line === 'string' ? line.replace(/\s+/g, ' ').trim() : '')).filter(Boolean).slice(0, 4)
+          : (typeof raw.summary === 'string' && raw.summary.trim() ? [raw.summary.replace(/\s+/g, ' ').trim()] : []);
+        const rawTag = typeof raw.tag === 'string' ? raw.tag.trim() : '';
+        const mappedTag = rawTag === 'Tech' ? '테크' : rawTag;
+        const tag = VALID_STORY_TAGS.has(mappedTag)
+          ? mappedTag
+          : (AI_RE.test(`${titleOriginal} ${titleKo}`) ? 'AI' : '테크');
         return {
           id,
-          title,
+          title: titleKo,
+          titleKo,
+          titleOriginal,
           url,
           hnUrl,
           domain,
@@ -2321,8 +2394,19 @@
           comments: Number.isFinite(comments) && comments >= 0 ? Math.floor(comments) : 0,
           by: typeof raw.by === 'string' ? raw.by.trim() : '',
           time: Number.isFinite(time) && time >= 0 ? Math.floor(time) : 0,
-          tag: raw.tag === 'AI' ? 'AI' : (AI_RE.test(title) ? 'AI' : 'Tech')
+          tag,
+          summaryLines,
+          summary: summaryLines.join(' ')
         };
+      }
+
+      function sanitizeBriefingMeta(raw) {
+        if (!raw || typeof raw !== 'object') return null;
+        const dateKst = typeof raw.dateKst === 'string' ? raw.dateKst.trim() : '';
+        const generatedAtKst = typeof raw.generatedAtKst === 'string' ? raw.generatedAtKst.trim() : '';
+        const model = typeof raw.model === 'string' ? raw.model.trim() : '';
+        if (!dateKst && !generatedAtKst && !model) return null;
+        return { dateKst, generatedAtKst, model };
       }
 
       function sanitizeBookmarks(raw) {
@@ -2419,6 +2503,7 @@
 
       let dashboardData = {
         fetchedAtKst: '--',
+        briefingMeta: null,
         weather: null,
         fx: null,
         papers: [],
@@ -2430,6 +2515,7 @@
         const parsed = JSON.parse(seedEl ? seedEl.textContent : '{}');
         dashboardData = {
           fetchedAtKst: typeof parsed.fetchedAtKst === 'string' ? parsed.fetchedAtKst : '--',
+          briefingMeta: sanitizeBriefingMeta(parsed.briefingMeta),
           weather: sanitizeWeatherObj(parsed.weather),
           fx: sanitizeFxObj(parsed.fx),
           papers: Array.isArray(parsed.papers) ? parsed.papers.map(sanitizePaper).filter(Boolean) : [],
@@ -2457,6 +2543,8 @@
           const stories = cache.stories.map(sanitizeStory).filter(Boolean);
           if (stories.length > 0) { dashboardData.stories = stories; applied = true; }
         }
+        const meta = sanitizeBriefingMeta(cache.briefingMeta);
+        if (meta) { dashboardData.briefingMeta = meta; applied = true; }
         if (applied && typeof cache.savedAtKst === 'string' && cache.savedAtKst.trim()) {
           dashboardData.fetchedAtKst = cache.savedAtKst.trim();
         }
@@ -3437,6 +3525,36 @@
           lines.push('- 작성된 핵심 목표 없음');
         }
 
+        const papers = dashboardData.papers || [];
+        lines.push('', `## 오늘의 AI 논문 (${papers.length})`);
+        if (papers.length === 0) {
+          lines.push('- 논문 데이터 없음');
+        } else {
+          papers.forEach((p) => {
+            const u = safeHttpUrl(p.url);
+            const titleText = p.titleKo || p.title;
+            lines.push(u ? `- [${titleText}](${u}) (▲${p.upvotes})` : `- ${titleText} (▲${p.upvotes})`);
+            if (Array.isArray(p.summaryLines) && p.summaryLines[0]) {
+              lines.push(`  - ${p.summaryLines[0]}`);
+            }
+          });
+        }
+
+        const stories = dashboardData.stories || [];
+        lines.push('', `## 오늘의 테크 화제 (${stories.length})`);
+        if (stories.length === 0) {
+          lines.push('- 테크 화제 데이터 없음');
+        } else {
+          stories.forEach((s) => {
+            const u = safeHttpUrl(s.url);
+            const titleText = s.titleKo || s.title;
+            lines.push(u ? `- [${s.tag}] [${titleText}](${u}) (${s.score}점)` : `- [${s.tag}] ${titleText} (${s.score}점)`);
+            if (Array.isArray(s.summaryLines) && s.summaryLines[0]) {
+              lines.push(`  - ${s.summaryLines[0]}`);
+            }
+          });
+        }
+
         const bmTotal = state.bookmarks.papers.length + state.bookmarks.stories.length;
         lines.push('', `## 북마크 (${bmTotal})`);
         if (bmTotal === 0) {
@@ -3444,11 +3562,13 @@
         } else {
           state.bookmarks.papers.forEach((p) => {
             const u = safeHttpUrl(p.url);
-            lines.push(u ? `- [논문] [${p.title}](${u}) (▲${p.upvotes})` : `- [논문] ${p.title} (▲${p.upvotes})`);
+            const titleText = p.titleKo || p.title;
+            lines.push(u ? `- [논문] [${titleText}](${u}) (▲${p.upvotes})` : `- [논문] ${titleText} (▲${p.upvotes})`);
           });
           state.bookmarks.stories.forEach((s) => {
             const u = safeHttpUrl(s.url);
-            lines.push(u ? `- [테크] [${s.title}](${u}) (${s.score}점)` : `- [테크] ${s.title} (${s.score}점)`);
+            const titleText = s.titleKo || s.title;
+            lines.push(u ? `- [${s.tag}] [${titleText}](${u}) (${s.score}점)` : `- [${s.tag}] ${titleText} (${s.score}점)`);
           });
         }
 
@@ -3700,7 +3820,8 @@
         const top = document.createElement('div');
         top.className = 'feed-row-top';
 
-        const titleNode = createExternalOrTextNode('feed-title-link', paper.title, paper.url);
+        const displayTitle = paper.titleKo || paper.title;
+        const titleNode = createExternalOrTextNode('feed-title-link', displayTitle, paper.url);
 
         const actions = document.createElement('div');
         actions.className = 'feed-actions';
@@ -3709,8 +3830,8 @@
         memoBtn.type = 'button';
         memoBtn.className = 'row-action-btn';
         memoBtn.textContent = '+메모';
-        memoBtn.setAttribute('aria-label', `${paper.title} 빠른 메모에 추가`);
-        memoBtn.addEventListener('click', () => appendToMemo(paper.title, paper.url));
+        memoBtn.setAttribute('aria-label', `${displayTitle} 빠른 메모에 추가`);
+        memoBtn.addEventListener('click', () => appendToMemo(displayTitle, paper.url));
 
         const saved = isPaperSaved(paper.id);
         const saveBtn = document.createElement('button');
@@ -3718,14 +3839,31 @@
         saveBtn.className = `row-action-btn${saved ? ' is-saved' : ''}`;
         saveBtn.textContent = saved ? '저장됨' : '저장';
         saveBtn.setAttribute('aria-pressed', String(saved));
-        saveBtn.setAttribute('aria-label', `${paper.title} ${saved ? '북마크 해제' : '북마크 저장'}`);
+        saveBtn.setAttribute('aria-label', `${displayTitle} ${saved ? '북마크 해제' : '북마크 저장'}`);
         saveBtn.addEventListener('click', () => togglePaperBookmark(paper, saveBtn));
 
         actions.append(memoBtn, saveBtn);
         top.append(titleNode, actions);
         main.appendChild(top);
 
-        if (paper.summary) {
+        if (paper.titleOriginal && paper.titleOriginal !== displayTitle) {
+          const origEl = document.createElement('p');
+          origEl.className = 'feed-original-title';
+          origEl.setAttribute('translate', 'no');
+          origEl.textContent = paper.titleOriginal;
+          main.appendChild(origEl);
+        }
+
+        if (Array.isArray(paper.summaryLines) && paper.summaryLines.length > 0) {
+          const ul = document.createElement('ul');
+          ul.className = 'summary-bullets';
+          paper.summaryLines.forEach((line) => {
+            const bullet = document.createElement('li');
+            bullet.textContent = line;
+            ul.appendChild(bullet);
+          });
+          main.appendChild(ul);
+        } else if (paper.summary) {
           const isExpanded = state.expandedPapers.has(paper.id);
           const summaryId = safeDomId('paper-summary', paper.id);
           const summaryEl = document.createElement('p');
@@ -3756,6 +3894,9 @@
         const meta = document.createElement('div');
         meta.className = 'feed-meta';
 
+        const hfNode = createExternalOrTextNode('meta-link', '원문 (HF)', paper.url);
+        meta.appendChild(hfNode);
+
         const arxivNode = createExternalOrTextNode('meta-link mono', `arXiv:${paper.id}`, paper.arxivUrl, { translate: 'no' });
         meta.appendChild(arxivNode);
 
@@ -3778,7 +3919,6 @@
             chipBtn.id = chipId;
             chipBtn.className = `keyword-chip${active ? ' is-active' : ''}${kwIdx >= 3 ? ' is-mobile-overflow' : ''}`;
             chipBtn.setAttribute('aria-pressed', String(active));
-            chipBtn.setAttribute('translate', 'no');
 
             const pill = document.createElement('span');
             pill.className = 'chip-pill';
@@ -3845,22 +3985,23 @@
         const top = document.createElement('div');
         top.className = 'feed-row-top';
 
-        const titleNode = createExternalOrTextNode('feed-title-link', story.title, story.url);
+        const displayTitle = story.titleKo || story.title;
+        const titleNode = createExternalOrTextNode('feed-title-link', displayTitle, story.url);
 
         const actions = document.createElement('div');
         actions.className = 'feed-actions';
 
         const badge = document.createElement('span');
         badge.className = `tag-badge ${story.tag === 'AI' ? 'is-ai' : 'is-tech'}`;
-        badge.setAttribute('translate', 'no');
+        if (story.tag === 'AI') badge.setAttribute('translate', 'no');
         badge.textContent = story.tag;
 
         const memoBtn = document.createElement('button');
         memoBtn.type = 'button';
         memoBtn.className = 'row-action-btn';
         memoBtn.textContent = '+메모';
-        memoBtn.setAttribute('aria-label', `${story.title} 빠른 메모에 추가`);
-        memoBtn.addEventListener('click', () => appendToMemo(story.title, story.url));
+        memoBtn.setAttribute('aria-label', `${displayTitle} 빠른 메모에 추가`);
+        memoBtn.addEventListener('click', () => appendToMemo(displayTitle, story.url));
 
         const saved = isStorySaved(story.id);
         const saveBtn = document.createElement('button');
@@ -3868,22 +4009,39 @@
         saveBtn.className = `row-action-btn${saved ? ' is-saved' : ''}`;
         saveBtn.textContent = saved ? '저장됨' : '저장';
         saveBtn.setAttribute('aria-pressed', String(saved));
-        saveBtn.setAttribute('aria-label', `${story.title} ${saved ? '북마크 해제' : '북마크 저장'}`);
+        saveBtn.setAttribute('aria-label', `${displayTitle} ${saved ? '북마크 해제' : '북마크 저장'}`);
         saveBtn.addEventListener('click', () => toggleStoryBookmark(story, saveBtn));
 
         actions.append(badge, memoBtn, saveBtn);
         top.append(titleNode, actions);
         main.appendChild(top);
 
+        if (story.titleOriginal && story.titleOriginal !== displayTitle) {
+          const origEl = document.createElement('p');
+          origEl.className = 'feed-original-title';
+          origEl.setAttribute('translate', 'no');
+          origEl.textContent = story.titleOriginal;
+          main.appendChild(origEl);
+        }
+
+        if (Array.isArray(story.summaryLines) && story.summaryLines.length > 0) {
+          const ul = document.createElement('ul');
+          ul.className = 'summary-bullets is-compact';
+          story.summaryLines.forEach((line) => {
+            const bullet = document.createElement('li');
+            bullet.textContent = line;
+            ul.appendChild(bullet);
+          });
+          main.appendChild(ul);
+        }
+
         const meta = document.createElement('div');
         meta.className = 'feed-meta tabular';
 
-        const domainSpan = document.createElement('span');
-        domainSpan.setAttribute('translate', 'no');
-        domainSpan.textContent = story.domain;
-        meta.appendChild(domainSpan);
+        const sourceNode = createExternalOrTextNode('meta-link', `원문 (${story.domain})`, story.url);
+        meta.appendChild(sourceNode);
 
-        const commentNode = createExternalOrTextNode('meta-link', `댓글 ${story.comments}개`, story.hnUrl);
+        const commentNode = createExternalOrTextNode('meta-link', `HN 토론 · 댓글 ${story.comments}개`, story.hnUrl);
         meta.appendChild(commentNode);
 
         const relTime = formatRelativeTime(story.time);
@@ -3942,10 +4100,25 @@
         const storySource = state.tab === 'bookmarks' ? state.bookmarks.stories : (dashboardData.stories || []);
 
         let filteredPapers = paperSource.filter((p) =>
-          matchesQuery([p.title, p.summary || '', ...(p.keywords || []), p.id])
+          matchesQuery([
+            p.titleKo || p.title,
+            p.titleOriginal || '',
+            ...(p.summaryLines || []),
+            p.summary || '',
+            ...(p.keywords || []),
+            p.id
+          ])
         );
         let filteredStories = storySource.filter((s) =>
-          matchesQuery([s.title, s.domain || '', s.tag || '', s.by || ''])
+          matchesQuery([
+            s.titleKo || s.title,
+            s.titleOriginal || '',
+            ...(s.summaryLines || []),
+            s.summary || '',
+            s.domain || '',
+            s.tag || '',
+            s.by || ''
+          ])
         );
 
         if (state.sort === 'popular') {
@@ -3966,6 +4139,9 @@
           || (state.tab === 'bookmarks' && filteredStories.length > 0);
 
         const hasFilter = Boolean(state.search || state.keyword);
+        const briefingStamp = dashboardData.briefingMeta && dashboardData.briefingMeta.generatedAtKst
+          ? dashboardData.briefingMeta.generatedAtKst
+          : '';
 
         if (showPapers) {
           const sec = document.createElement('section');
@@ -3982,9 +4158,10 @@
           h3.appendChild(cnt);
 
           const hint = document.createElement('span');
-          hint.className = 'feed-section-hint';
-          hint.setAttribute('translate', 'no');
-          hint.textContent = 'Hugging Face Daily Papers';
+          hint.className = 'feed-section-hint tabular';
+          hint.textContent = briefingStamp
+            ? `오늘의 엄선 논문 · 핵심 5줄 요약 · ${briefingStamp}`
+            : '오늘의 엄선 논문 · 핵심 5줄 요약';
           head.append(h3, hint);
           sec.appendChild(head);
 
@@ -4015,8 +4192,7 @@
 
           const hint = document.createElement('span');
           hint.className = 'feed-section-hint';
-          hint.setAttribute('translate', 'no');
-          hint.textContent = 'Hacker News';
+          hint.textContent = '오늘의 주요 테크 · 한국어 핵심 요약';
           head.append(h3, hint);
           sec.appendChild(head);
 
@@ -4175,11 +4351,11 @@
 
       // --- 실시간 API 패치 (엄격한 스키마·유한수 검증 + 빈 결과 예외 처리) ---
 
-      async function fetchWithTimeout(url, ms = 7000) {
+      async function fetchWithTimeout(url, ms = 7000, fetchOpts = {}) {
         const ctrl = new AbortController();
         const timer = setTimeout(() => ctrl.abort(), ms);
         try {
-          const res = await fetch(url, { signal: ctrl.signal });
+          const res = await fetch(url, { ...fetchOpts, signal: ctrl.signal });
           if (!res.ok) throw new Error(`HTTP ${res.status}`);
           return await res.json();
         } finally {
@@ -4273,79 +4449,21 @@
         };
       }
 
-      async function refreshLivePapers() {
-        const items = await fetchWithTimeout('https://huggingface.co/api/daily_papers?limit=8');
-        if (!Array.isArray(items)) {
-          throw new Error('AI 논문 응답이 배열이 아님');
+      async function refreshDailyBriefing() {
+        const cacheBust = Math.floor(Date.now() / 60000);
+        const data = await fetchWithTimeout(`./data/daily.json?t=${cacheBust}`, 7000, { cache: 'no-store' });
+        if (!data || typeof data !== 'object') {
+          throw new Error('데일리 브리핑 JSON 구조 오류');
         }
-        const papers = [];
-        for (const entry of items) {
-          if (!entry || typeof entry !== 'object') continue;
-          const p = (entry.paper && typeof entry.paper === 'object') ? entry.paper : {};
-          const id = (typeof p.id === 'string' || typeof p.id === 'number') ? String(p.id).trim() : '';
-          const title = String(p.title || entry.title || '').trim();
-          if (!id || !title) continue;
-          const encodedId = encodeURIComponent(id);
-          const up = toFiniteNumber(p.upvotes);
-          const rawKeywords = Array.isArray(p.ai_keywords) ? p.ai_keywords : [];
-          papers.push({
-            id,
-            title,
-            url: `https://huggingface.co/papers/${encodedId}`,
-            arxivUrl: `https://arxiv.org/abs/${encodedId}`,
-            upvotes: Number.isFinite(up) && up >= 0 ? Math.floor(up) : 0,
-            publishedAt: String(entry.publishedAt || p.publishedAt || ''),
-            summary: String(p.ai_summary || entry.summary || p.summary || '').replace(/\s+/g, ' ').trim(),
-            keywords: rawKeywords.slice(0, 6).map((x) => String(x || '').trim()).filter(Boolean)
-          });
+        const papers = Array.isArray(data.papers) ? data.papers.map(sanitizePaper).filter(Boolean) : [];
+        const stories = Array.isArray(data.stories) ? data.stories.map(sanitizeStory).filter(Boolean) : [];
+        if (papers.length === 0 && stories.length === 0) {
+          throw new Error('데일리 브리핑 항목이 비어 있음');
         }
-        if (papers.length === 0) {
-          throw new Error('유효한 AI 논문 항목이 0건임');
-        }
-        dashboardData.papers = papers;
-      }
-
-      async function refreshLiveHn() {
-        const ids = await fetchWithTimeout('https://hacker-news.firebaseio.com/v0/topstories.json');
-        if (!Array.isArray(ids) || ids.length === 0) {
-          throw new Error('HN 인기 글 목록 비어 있음');
-        }
-        const topIds = ids.slice(0, 14);
-        const settled = await Promise.allSettled(
-          topIds.map((id) => fetchWithTimeout(`https://hacker-news.firebaseio.com/v0/item/${encodeURIComponent(String(id))}.json`))
-        );
-        const stories = [];
-        for (const res of settled) {
-          if (res.status !== 'fulfilled' || !res.value || typeof res.value !== 'object') continue;
-          const item = res.value;
-          if (item.deleted || item.dead || item.type !== 'story' || !item.title || item.id === undefined) continue;
-          const idStr = String(item.id).trim();
-          if (!idStr) continue;
-          const hnUrl = `https://news.ycombinator.com/item?id=${encodeURIComponent(idStr)}`;
-          const rawUrl = safeHttpUrl(item.url) || hnUrl;
-          let domain = 'news.ycombinator.com';
-          try { domain = new URL(rawUrl).hostname.replace(/^www\./, ''); } catch {}
-          const score = toFiniteNumber(item.score);
-          const comments = toFiniteNumber(item.descendants);
-          const time = toFiniteNumber(item.time);
-          stories.push({
-            id: idStr,
-            title: String(item.title).trim(),
-            url: rawUrl,
-            hnUrl,
-            domain,
-            score: Number.isFinite(score) && score >= 0 ? Math.floor(score) : 0,
-            comments: Number.isFinite(comments) && comments >= 0 ? Math.floor(comments) : 0,
-            by: typeof item.by === 'string' ? item.by.trim() : '',
-            time: Number.isFinite(time) && time >= 0 ? Math.floor(time) : 0,
-            tag: AI_RE.test(String(item.title)) ? 'AI' : 'Tech'
-          });
-          if (stories.length >= 12) break;
-        }
-        if (stories.length === 0) {
-          throw new Error('유효한 HN 항목이 0건임');
-        }
-        dashboardData.stories = stories;
+        if (papers.length > 0) dashboardData.papers = papers;
+        if (stories.length > 0) dashboardData.stories = stories;
+        const meta = sanitizeBriefingMeta(data);
+        if (meta) dashboardData.briefingMeta = meta;
       }
 
       // --- 실시간 통합 갱신 (중복 실행 방지 + try/finally 보장 + 캐시 저장) ---
@@ -4367,8 +4485,7 @@
           const tasks = [
             { name: '날씨', fn: refreshLiveWeather },
             { name: '환율', fn: refreshLiveFx },
-            { name: 'AI 논문', fn: refreshLivePapers },
-            { name: 'HN', fn: refreshLiveHn }
+            { name: '데일리 브리핑', fn: refreshDailyBriefing }
           ];
           const results = await Promise.allSettled(tasks.map((t) => t.fn()));
           const succeeded = [];
@@ -4390,6 +4507,7 @@
             writeStorage(KEY_CACHE, {
               savedAtIso: k.now.toISOString(),
               savedAtKst,
+              briefingMeta: dashboardData.briefingMeta,
               weather: dashboardData.weather,
               fx: dashboardData.fx,
               papers: dashboardData.papers,

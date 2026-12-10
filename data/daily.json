@@ -1,0 +1,168 @@
+{
+  "schemaVersion": 2,
+  "dateKst": "2026-12-10",
+  "generatedAtKst": "2026-12-10 16:46 KST",
+  "generatedAtIso": "2026-12-10T16:46:00+09:00",
+  "generator": "initial-curated",
+  "model": "gemma-4-31b-it",
+  "papers": [
+    {
+      "id": "2612.11844",
+      "titleKo": "Coding2Anything: 코드 생성을 통한 범용 미디어·가상 세계·물리 제어 패러다임",
+      "titleOriginal": "Coding2Anything",
+      "url": "https://huggingface.co/papers/2612.11844",
+      "arxivUrl": "https://arxiv.org/abs/2612.11844",
+      "upvotes": 57,
+      "publishedAt": "2026-12-05T19:00:00.000Z",
+      "summaryLines": [
+        "코딩 에이전트(Coding Agent)가 소프트웨어 개발을 넘어 미디어 제작, 인터랙티브 가상 세계 구축, 물리적 제어 영역까지 확장되는 흐름을 분석합니다.",
+        "생성된 코드가 도메인 도구의 연산 종류와 실행 순서·조건을 규정하는 생성·제어 인터페이스 역할을 한다는 점에 주목해 이를 'Coding2Anything' 패러다임으로 정립합니다.",
+        "논문은 7개 도메인의 대표 시스템과 방법론, 벤치마크(Benchmark)를 검토하며 생성 코드가 무엇을 제어하고 어떻게 실행·평가되는지 비교합니다.",
+        "단순한 코드 실행 성공과 실제 과제 완수를 명확히 구분하고, 반복 수정 과정에서 초기 요구사항이 끝까지 보존되는지를 핵심 평가 기준으로 삼습니다.",
+        "앞으로 사용 중 진화하는 대화형 세계와 새로운 관측에 적응하는 물리적 워크플로우를 코드 기반으로 구현할 수 있는 방향성을 제시합니다."
+      ],
+      "keywords": [
+        "코딩 에이전트(Coding Agent)",
+        "코드 기반 제어",
+        "범용 생성 패러다임",
+        "벤치마크 분석"
+      ]
+    },
+    {
+      "id": "2612.15097",
+      "titleKo": "WeMM-Embedding-Omni: 모든 모달리티와 과제를 아우르는 범용 임베딩 모델군",
+      "titleOriginal": "WeMM-Embedding-Omni: Pushing the Embedding Frontier Across Modalities, Tasks, and Scales",
+      "url": "https://huggingface.co/papers/2612.15097",
+      "arxivUrl": "https://arxiv.org/abs/2612.15097",
+      "upvotes": 38,
+      "publishedAt": "2026-12-08T19:00:00.000Z",
+      "summaryLines": [
+        "텍스트, 이미지, 시각 문서, 단독 오디오, 오디오·비디오 영상 및 교차 입력을 모두 처리하는 범용 옴니모달 임베딩(Omnimodal Embedding) 모델군을 제안합니다.",
+        "모델 크기는 0.9B부터 35B-A3B까지 유연한 출력 차원으로 구성되며, 대규모 정렬·다중 교사 증류(Distillation)·폐쇄형 의사결정 결합 학습의 3단계로 훈련합니다.",
+        "통합 바이인코더(Bi-encoder) 구조 안에서 검색과 표현 학습뿐 아니라 폐쇄형 의사결정 과제까지 함께 학습해 범용성을 높였습니다.",
+        "35B-A3B 모델은 MMEB-v3에서 65.4점을 기록해 기존 모델을 크게 앞질렀고, 0.9B 경량 모델도 더 큰 베이스라인 다수를 넘었으며 MAEB·MVEB에서 약 10점 우위를 보였습니다.",
+        "MIEB-lite, MTEB 및 실제 WeChat 서비스 과제에서도 높은 성능 향상을 입증했으며 모델 가중치와 코드를 공개했습니다."
+      ],
+      "keywords": [
+        "옴니모달 임베딩(Embedding)",
+        "바이인코더(Bi-encoder)",
+        "다중 교사 증류",
+        "멀티모달 검색"
+      ]
+    },
+    {
+      "id": "2612.11463",
+      "titleKo": "CausalViT: 백만 토큰 규모까지 확장하는 네이티브 인과적 비전 인코더",
+      "titleOriginal": "CausalViT: A Native Causal Vision Encoder at Million-Token Scale",
+      "url": "https://huggingface.co/papers/2612.11463",
+      "arxivUrl": "https://arxiv.org/abs/2612.11463",
+      "upvotes": 37,
+      "publishedAt": "2026-12-06T19:00:00.000Z",
+      "summaryLines": [
+        "백만 토큰 규모 시퀀스에서도 고정된 히스토리 메모리를 유지하면서 세밀한 공간 의미를 보존하는 네이티브 인과적 비전 인코더(Causal Vision Encoder)를 제안합니다.",
+        "프레임 내 양방향 상호작용과 프레임 간 엄격한 인과성을 3:1 비율로 결합하고, KDA로 장기 문맥을 전파하며 MoTA로 최근 구간을 직접 참조합니다.",
+        "200억 개 이미지-텍스트 쌍으로 1단계 사전학습을 수행한 뒤, 50억 개 이미지-텍스트와 100만 시간 분량 비디오-텍스트 데이터로 2단계 학습을 진행했습니다.",
+        "질의 독립적 희소 토큰 선택기(PatchSelector)와 온폴리시 증류(D2S-OPD)를 결합해 시각 토큰의 60~75%를 제거하면서도 정확도 손실을 거의 내지 않습니다.",
+        "기존 비전 인코더 대비 이미지 이해 평균 +3.40 향상을 보였고, 256K 문맥에서 LLM 프리필(Prefill) 속도를 2.23배 높여 장시간 영상 에이전트에 적합합니다."
+      ],
+      "keywords": [
+        "인과적 비전 인코더",
+        "장문맥 비디오(Long Video)",
+        "토큰 선택(PatchSelector)",
+        "프리필 가속"
+      ]
+    }
+  ],
+  "stories": [
+    {
+      "id": "50826306",
+      "titleKo": "AI가 뚫은 인터넷 암호화, NSA가 고른 새 자물쇠를 믿어도 될까",
+      "titleOriginal": "The internet needs new locks. Don't let NSA pick them",
+      "url": "https://soghoian.net/blog/internet-needs-new-locks/",
+      "hnUrl": "https://news.ycombinator.com/item?id=50826306",
+      "domain": "soghoian.net",
+      "score": 983,
+      "comments": 392,
+      "by": "charlieok",
+      "time": 1796840207,
+      "tag": "보안",
+      "summaryLines": [
+        "OpenAI와 Anthropic이 기존 인터넷 암호화 체계의 취약점을 확인해 미국 정부에 알리자, NSA가 양자내성 암호(Post-Quantum Cryptography)로의 즉각 전환을 권고했습니다.",
+        "저자는 과거 암호 표준 약화 전력이 있고 연구를 비공개로 돌리려는 NSA 목록만 따르지 말고 독립 암호학계가 검증한 가장 안전한 대안을 택해야 한다고 지적합니다.",
+        "HN 토론에서는 과거 DES 사례와 비트코인 secp256k1의 안전성 지표 역할, 하이브리드 서명 도입 필요성을 두고 활발한 논쟁이 벌어졌습니다."
+      ]
+    },
+    {
+      "id": "50823377",
+      "titleKo": "Theta: 신경망 가중치를 직접 학습한 최초의 파운데이션 모델",
+      "titleOriginal": "Theta – A foundation model trained on neural network weights directly",
+      "url": "https://weightspacelabs.ai/theta/",
+      "hnUrl": "https://news.ycombinator.com/item?id=50823377",
+      "domain": "weightspacelabs.ai",
+      "score": 534,
+      "comments": 176,
+      "by": "goatley",
+      "time": 1796828398,
+      "tag": "AI",
+      "summaryLines": [
+        "Weight Space Labs가 텍스트나 이미지가 아닌 오픈웨이트 모델 5만 개의 가중치(Weight) 자체를 인코딩·디코딩하도록 훈련한 3B 파라미터 모델 Theta를 공개했습니다.",
+        "ResNet-50을 2배 압축·복원한 뒤 잠재 공간(Latent Space) 정제 10단계만으로 ImageNet 67.4% 정확도를 달성했고, CNN 학습에서도 Adam 대비 2.8배 적은 단계로 66%에 도달했습니다.",
+        "HN에서는 변분 오토인코더(VAE) 구조를 파운데이션 모델로 명명한 점과 3B 초과 대형 모델에서의 확장성 검증이 아직 부족하다는 지적이 나왔습니다."
+      ]
+    },
+    {
+      "id": "50829167",
+      "titleKo": "Olo: BeOS 감성에 AI 에이전트 연동을 결합한 Rust 기반 리눅스 데스크톱",
+      "titleOriginal": "Olo – A whole desktop for Linux, in the spirit of BeOS",
+      "url": "https://olo-desktop.com/",
+      "hnUrl": "https://news.ycombinator.com/item?id=50829167",
+      "domain": "olo-desktop.com",
+      "score": 365,
+      "comments": 178,
+      "by": "akka47",
+      "time": 1796851784,
+      "tag": "개발",
+      "summaryLines": [
+        "Wayland 윈도우 서버와 24개 네이티브 앱을 Rust로 구현하고, 백그라운드 폴링 없이 BeOS의 노란 탭·창별 메뉴바 인터페이스를 계승한 리눅스 데스크톱(MIT 라이선스)입니다.",
+        "모든 창 상태를 AI 에이전트가 직접 읽을 수 있고 다중 에이전트(Claude Code, Codex, Antigravity 등) 관리 도구와 로컬 명령 팔레트를 기본 내장했습니다.",
+        "제작자가 실사용 환경으로 직접 쓰고 있는 베타 버전(Fedora 44/45 지원)이며, HN에서는 가벼운 네이티브 UI에 대한 호평과 AI 마케팅 문구에 대한 피로감이 함께 나타났습니다."
+      ]
+    },
+    {
+      "id": "50833479",
+      "titleKo": "오픈웨이트 AI 모델 공개를 위축시킬 수 있는 미국 Safe AI Act 초안",
+      "titleOriginal": "US draft law that could restrict publication of open weights AI models [pdf]",
+      "url": "https://sarajacobs.house.gov/imo/media/doc/safe_ai_act.pdf",
+      "hnUrl": "https://news.ycombinator.com/item?id=50833479",
+      "domain": "sarajacobs.house.gov",
+      "score": 253,
+      "comments": 159,
+      "by": "freakynit",
+      "time": 1796876675,
+      "tag": "AI",
+      "summaryLines": [
+        "미국 의회 법안 초안(802조 a항 2호)은 제3자가 모델을 파인튜닝(Fine-tuning)하거나 수정해 일으킨 예측 가능한 피해까지 원 개발자가 책임지도록 규정했습니다.",
+        "AI의 법적 정의가 목표에 따라 예측·추천·결정을 수행하는 기계 시스템 전반으로 포괄 지정돼 일반 소프트웨어까지 규제 대상에 포함될 우려가 큽니다.",
+        "HN에서는 이 법안이 통과되면 미국 내 오픈웨이트(Open Weights) 모델 공개가 사실상 중단돼 해외 연구소에만 유리해질 것이라는 비판이 이어졌습니다."
+      ]
+    },
+    {
+      "id": "50828804",
+      "titleKo": "레거시 .NET Framework, 비인증 원격 코드 실행(RCE) 취약점 실제 악용 확인",
+      "titleOriginal": ".NET Framework flaw lets unauthenticated attackers run code",
+      "url": "https://radar.cloudflare.com/zero-wire/dotnet-framework-aspnet-iis-rce",
+      "hnUrl": "https://news.ycombinator.com/item?id=50828804",
+      "domain": "radar.cloudflare.com",
+      "score": 210,
+      "comments": 84,
+      "by": "testemailfordg2",
+      "time": 1796850184,
+      "tag": "보안",
+      "summaryLines": [
+        "구형 .NET Framework의 ASP.NET·IIS 런타임 컴파일 파이프라인에서 인증 없는 공격자가 원격 코드를 실행(RCE)할 수 있는 심각한 취약점이 확인됐습니다.",
+        ".NET Core 및 .NET 5 이상 버전은 안전하지만, 영국 NCSC가 실제 악용 사례를 포착했고 기본 IIS 웹사이트에 구형 프레임워크가 켜진 사례가 많아 주의가 필요합니다.",
+        "HN 운영자들은 실제 탐색 트래픽 피해 경험을 공유하며 .NET Core 마이그레이션과 관리형 웹 방화벽(WAF) 적용의 중요성을 강조했습니다."
+      ]
+    }
+  ]
+}

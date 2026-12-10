@@ -1,0 +1,77 @@
+name: Daily Korean Briefing
+
+on:
+  schedule:
+    # 매일 07:00 KST (전일 22:00 UTC) 자동 실행
+    - cron: '0 22 * * *'
+  workflow_dispatch:
+    inputs:
+      paper_count:
+        description: '선별할 AI 논문 수 (2~5)'
+        required: false
+        default: '3'
+        type: string
+      story_count:
+        description: '선별할 테크 화제 수 (1~10)'
+        required: false
+        default: '5'
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-briefing
+  cancel-in-progress: false
+
+jobs:
+  update-briefing:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Verify GEMINI_API_KEY secret
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          if [ -z "$GEMINI_API_KEY" ]; then
+            echo "::error::GEMINI_API_KEY 시크릿이 등록되지 않았습니다. Settings -> Secrets and variables -> Actions에서 등록해 주세요."
+            exit 1
+          fi
+
+      - name: Generate Korean daily briefing with Gemma 4
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          PAPER_COUNT: ${{ inputs.paper_count || '3' }}
+          STORY_COUNT: ${{ inputs.story_count || '5' }}
+        run: |
+          python3 scripts/generate_daily.py \
+            --output data/daily.json \
+            --paper-count "$PAPER_COUNT" \
+            --story-count "$STORY_COUNT"
+
+      - name: Validate generated JSON schema
+        run: |
+          python3 scripts/generate_daily.py \
+            --validate-only \
+            --output data/daily.json
+
+      - name: Commit and push updated briefing
+        run: |
+          if [ -z "$(git status --porcelain data/daily.json)" ]; then
+            echo "변경된 브리핑 데이터가 없어 커밋을 건너뜁니다."
+            exit 0
+          fi
+          DATE_KST=$(python3 -c "import json; print(json.load(open('data/daily.json', encoding='utf-8'))['dateKst'])")
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/daily.json
+          git commit -m "chore(briefing): update daily Korean briefing (${DATE_KST})"
+          git push
